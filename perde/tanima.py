@@ -38,8 +38,8 @@ class Bulgu:
 
 # --------------------------------------------------------------------------- biçimli türler
 
-_EPOSTA = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
-_IBAN = re.compile(r"(?<![A-Za-z0-9])TR(?:[ ]?\d){24}(?!\d)", re.I)
+_EPOSTA = re.compile(r"[\w.+\-\u0300-\u036f]+@[\w\-\u0300-\u036f]+(?:\.[\w\-\u0300-\u036f]+)+")
+_IBAN = re.compile(r"(?<![A-Za-z0-9])TR(?:[ ]?\d){20,30}(?!\d)", re.I)  # doğrusu 24; hatalı uzunluk da maskelenir
 _KART = re.compile(r"(?<!\d)\d{4}([ -]?)\d{4}\1\d{4}\1\d{4}(?!\d)")
 _TEL_ON = r"(?:\+\s?90|0090|90|0)"
 _TEL = re.compile(
@@ -103,8 +103,9 @@ def _baglam_turu(s: str, bas: int, son: int) -> str | None:
         son_eslesme = e
     if son_eslesme is not None:
         ara = pencere[son_eslesme.end():]
+        ara = re.sub(r"^\s*(?:no|nu|num|nosu|kodu|numara\w*)\b\.?", "", ara)  # "Tesisat no. 400…"
         # arada başka bir numara ya da cümle sonu varsa bağ kopar
-        if not re.search(r"\d{4,}|[.!?;]\s+\w", ara):
+        if not re.search(r"\d{4,}|\w[^\w]*[.!?;](?:\s|$)", ara):
             return _anahtar_turu(son_eslesme)
     return sag_tur
 
@@ -138,21 +139,25 @@ def _adresler(metin: str, s: str) -> list[Bulgu]:
         parcalar.append((e.start(), e.end(), False))
     parcalar.sort()
 
-    kumeler: list[list[int | bool]] = []
+    kumeler: list[list] = []
     for bas, son, cekirdek in parcalar:
         if kumeler and bas - kumeler[-1][1] <= 3 or (
             kumeler and re.fullmatch(r"[\s,./:-]*", s[kumeler[-1][1]:max(bas, kumeler[-1][1])])
         ):
             kumeler[-1][1] = max(kumeler[-1][1], son)
             kumeler[-1][2] = kumeler[-1][2] or cekirdek
+            kumeler[-1][3] += 1
         else:
-            kumeler.append([bas, son, cekirdek])
+            kumeler.append([bas, son, cekirdek, 1])
 
     bulgular = []
-    for bas, son, cekirdek in kumeler:
+    for bas, son, cekirdek, parca_sayisi in kumeler:
         if not cekirdek:
             continue
+        ham_son = son
         son = _il_ile_uzat(s, son)
+        if parca_sayisi == 1 and son == ham_son and not metin[bas:bas + 1].isupper() and not metin[bas].isdigit():
+            continue  # "mesajında sokak lambaları": küçük harfli, tek parçalı, ilsiz
         while son > bas and metin[son - 1] in " ,/-:":
             son -= 1
         bulgular.append(Bulgu(bas, son, "ADRES", metin[bas:son], 4))
@@ -237,6 +242,15 @@ def _adlar(metin: str, s: str) -> list[Bulgu]:
             if _AD_ARTCI.match(s, e.end()):
                 aday = True
             elif bitisik and sonraki.group()[:1].isupper() and s[sonraki.start():sonraki.end()] in SOYADLAR:
+                aday = True
+        if not aday and serbest and i + 1 < len(sozcukler):
+            # ayraçlarla çevrili, tek başına duran "bilinmeyen-ad soyad" çifti: "...; duru aydın; ..."
+            sonraki = sozcukler[i + 1]
+            sol = metin[:e.start()].rstrip(" ")
+            sag = metin[sonraki.end():].lstrip(" ")
+            if (metin[e.end():sonraki.start()] == " " and s[sonraki.start():sonraki.end()] in SOYADLAR
+                    and (not sol or sol[-1] in ";,:|/(\n\t") and (not sag or sag[0] in ";,|/)\n\t")
+                    and not _FIIL_EKI.search(sz) and len(sz) > 2):
                 aday = True
         if not aday:
             i += 1

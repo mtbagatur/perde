@@ -50,6 +50,9 @@ gazi gökmen güngör habib hacı halim haluk hanifi hayati hıdır hilmi hulusi
 idris ihsan imdat iskender izzet kasım kutlu lütfi lütfü mahir mahsun mansur mazhar
 melih memet mithat muammer muzaffer mümtaz naci nadir nafiz naim namık nazmi neşet nizamettin
 nurullah oktay
+duru ada defne asya elvin ecrin eymen miraç aras çınar poyraz rüzgar atlas alp alperen
+ömür ayaz kuzey güney doruk tuna bartu berke kıvanç tolunay ege mira lina nehir masal
+ilkim ilke ezel zehra miray almila yaren beren ceylin nil su naz irmak ırmak simge sıla
 ayla aylin aysun ayça aynur bahriye belgin bengü berna beste bilge binnaz birsen cahide
 cennet çiğdem demet dudu elçin emel fatoş fehime feray fidan gonca gülden gülhan gülsen
 gülseren gülsün güzide hamide hatun hayriye hediye huriye hürü ilkay inci jale kamile
@@ -70,6 +73,8 @@ musa isa eylül hilal sevda sevinç ela sena güler yüksel ünal coşkun durmu�
 sadık sami veli efe mert emin kadir ali nilüfer çağrı gazi hacı kasım kutlu inci naz peri
 seher selvi fidan gonca hediye menekşe yonca zümrüt evin newroz dudu elvan adil aziz bilge
 safa sefer polat tunç ozan timur nergis nadir mahir
+duru ada asya aras çınar poyraz rüzgar atlas alp ömür ayaz kuzey güney doruk tuna ege
+nehir masal ilke ezel nil su ırmak irmak simge sıla
 """)
 
 SOYADLAR = _k("""

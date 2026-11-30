@@ -123,3 +123,30 @@ def test_bulgular_cakismaz_ve_sirali():
         assert x.son <= y.bas
     for x in b:
         assert metin[x.bas:x.son] == x.metin
+
+
+# --- kör set 1'den öğrenilenler (donuk-v1 sonrası; bkz. SONUC.md) ---
+
+def test_iban_hatali_uzunlukta_da_maskelenir():
+    assert bul("iade TR51437636807274101185641503 hesabına") == [("IBAN", "TR51437636807274101185641503")]
+    assert bul("TR71 9410 4165 3482 1000 9255 4658")[0][0] == "IBAN"
+
+
+def test_eposta_birlesen_noktali_harf():
+    assert bul("yaz: i̇dil.karaca@ornek.test") == [("EPOSTA", "i̇dil.karaca@ornek.test")]
+    assert bul("alp.güneş@ornek.test") == [("EPOSTA", "alp.güneş@ornek.test")]
+
+
+def test_baglam_cumle_sinirini_asmaz():
+    assert bul("TR-34 fider kontrol edilecek. 6651990445; kayıt tamam") == [("TESISAT", "6651990445")]
+    assert bul("yönetmelik madde 24/3 not edildi. 95123480") == [("TESISAT", "95123480")]
+    assert ("TESISAT", "4001234567") in bul("Tesisat no. 4001234567")
+
+
+def test_genel_sokak_kelimesi_adres_degil():
+    assert bul("Müşteri mesajında sokak lambalarının sönük olduğu bildirildi") == []
+    assert bul("mahalle muhtarı aradı") == []
+
+
+def test_listede_tek_basina_ad_soyad():
+    assert ("AD", "selvi aydın") in bul("kayıt güncellendi. selvi aydın; 10000000146")
