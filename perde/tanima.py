@@ -1,0 +1,407 @@
+"""Türkçe kişisel veri tanıyıcıları. Girdi düz metin, çıktı çakışmasız Bulgu listesi.
+
+Tasarım ilkesi: kapalı tarafa düş. Türünden emin olunmayan uzun numara da maskelenir;
+yalnız açıkça zararsız bağlam (başvuru no, çağrı no, tarih, tutar) dışarıda bırakılır.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+
+from . import dogrulama as d
+from .metin import sade
+from .sozluk import (
+    ADLAR,
+    ADRES_DURAKLARI,
+    BELIRSIZ_ADLAR,
+    DURAKLAR,
+    ILLER,
+    SOYAD_EKLERI,
+    SOYADLAR,
+)
+
+TURLER = (
+    "AD", "TCKN", "VKN", "IBAN", "TEL", "EPOSTA", "ADRES",
+    "TESISAT", "SOZLESME", "SAYAC", "PLAKA", "KART",
+)
+
+
+@dataclass(frozen=True)
+class Bulgu:
+    bas: int
+    son: int
+    tur: str
+    metin: str
+    oncelik: int = 5  # küçük olan çakışmada kazanır
+
+
+# --------------------------------------------------------------------------- biçimli türler
+
+_EPOSTA = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+_IBAN = re.compile(r"(?<![A-Za-z0-9])TR(?:[ ]?\d){24}(?!\d)", re.I)
+_KART = re.compile(r"(?<!\d)\d{4}([ -]?)\d{4}\1\d{4}\1\d{4}(?!\d)")
+_TEL_ON = r"(?:\+\s?90|0090|90|0)"
+_TEL = re.compile(
+    rf"(?<![\d+])(?:{_TEL_ON}[ -]?\(?[2-58]\d{{2}}\)?|\(?5\d{{2}}\)?)"
+    r"[ -]?\d{3}[ -]?\d{2}[ -]?\d{2}(?!\d)"
+)
+_TARIH = re.compile(
+    r"(?<!\d)(?:\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\d{4}[./-]\d{1,2}[./-]\d{1,2}|\d{1,2}[:.]\d{2}(?::\d{2})?)(?!\d)"
+)
+_ONBIR = re.compile(r"(?<![\d+])[1-9]\d{2}(?:[ ]?\d){8}(?!\d)")
+_ON = re.compile(r"(?<![\d+])\d{3}(?:[ ]?\d){7}(?!\d)")
+_PLAKA = re.compile(
+    r"(?<![\w-])(0[1-9]|[1-7]\d|8[01])([ -]?)([A-Za-z]{1,3})([ -]?)(\d{2,5})(?![\w-])"
+)
+
+_TCKN_BAGLAM = re.compile(r"(?:t\.?\s?c\.?(?:\s*kimlik)?|tckn|kimlik)\s*(?:no|numara\w*|nosu)?\s*[:.]?\s*\w{0,8}\s*$")
+_VKN_BAGLAM = re.compile(r"(?:vkn|vergi\s*(?:kimlik\s*)?(?:no|numara\w*)|v\.?\s?no|vergi)\s*[:.]?\s*\w{0,8}\s*$")
+_PLAKA_BAGLAM = re.compile(r"plaka|arac|tasit|otomobil|kamyon")
+
+# --------------------------------------------------------------------------- şebeke numaraları
+
+_KIMLIK = re.compile(r"(?<![\w])(?:[A-Za-z]{1,4}-?)?\d{6,14}(?![\w])")
+_GRUPLU = re.compile(r"\d{2,5}(?:[ -]\d{2,5}){1,4}")
+
+_ANAHTAR = [
+    ("SOZLESME", r"sozlesme\s*hesa\w*|sozlesme|\bsh\s*no|hesap\s*no\w*|hesap\s*numara\w*"),
+    ("SAYAC", r"sayac\w*|seri\s*no\w*|seri\s*numara\w*"),
+    ("TESISAT", r"tesisat\w*|abone\s*no\w*|abone\s*numara\w*|abonelik\s*no\w*|tekil\s*kod\w*"),
+    ("TCKN", r"\bt\.?\s?c\.?\s*(?:kimlik)?\s*(?:no|numara)\w*|tckn|kimlik\s*no\w*"),
+    ("VKN", r"vkn|vergi\s*(?:kimlik\s*)?(?:no|numara)\w*"),
+    ("TEL", r"telefon\w*|\btel\b|\bcep\b|gsm|numaradan|numarali\s+hat"),
+    ("YOK", r"basvuru\w*|cagri\w*|kayit\w*|takip\w*|referans\w*|talep\w*|sikayet\w*|dosya\w*"
+            r"|protokol\w*|tutanak\w*|fatura\s*no\w*|fatura\s*numara\w*|is\s*emri\w*|ariza\w*"
+            r"|ihbar\w*|bildirim\w*|siparis\w*|islem\w*|dekont\w*|makbuz\w*|evrak\w*|karar\w*"
+            r"|trafo\w*|fider\w*|direk\w*|hat\s*no\w*|madde\w*|sayili|personel\w*|sicil\w*|\bid\b"),
+]
+_ANAHTAR_RE = re.compile("|".join(f"(?P<{t}>{p})" for t, p in _ANAHTAR))
+_SONRA = re.compile(
+    r"\s*(?P<bag>no'?lu|numarali|seri\s*no'?lu|kodlu)?\s*(?P<k>" + "|".join(p for _, p in _ANAHTAR) + ")"
+)
+_NOLU = re.compile(r"\s*(?:no'?lu|numarali)\b")
+_BIRIM = re.compile(r"\s*(?:kwh|kw\b|mwh|tl\b|₺|lira|kurus|volt|amper|kva|gun\b|ay\b|yil\b|adet|metre|%)")
+
+
+def _anahtar_turu(eslesme: re.Match) -> str:
+    return next(t for t, _ in _ANAHTAR if eslesme.group(t))
+
+
+def _baglam_turu(s: str, bas: int, son: int) -> str | None:
+    """Numaranın türünü en yakın anahtar kelimeden çıkar: önce soldaki, yoksa sağdaki."""
+    sag = _SONRA.match(s, son)
+    sag_tur = None
+    if sag:
+        e = _ANAHTAR_RE.fullmatch(sag.group("k"))
+        sag_tur = _anahtar_turu(e) if e else None
+    if sag_tur and sag.group("bag"):
+        return sag_tur  # "4001234567 nolu tesisat": bağlaçlı sağ bağlam en güçlüsü
+    pencere = s[max(0, bas - 45):bas]
+    son_eslesme = None
+    for e in _ANAHTAR_RE.finditer(pencere):
+        son_eslesme = e
+    if son_eslesme is not None:
+        ara = pencere[son_eslesme.end():]
+        # arada başka bir numara ya da cümle sonu varsa bağ kopar
+        if not re.search(r"\d{4,}|[.!?;]\s+\w", ara):
+            return _anahtar_turu(son_eslesme)
+    return sag_tur
+
+
+def _rakam(s: str) -> str:
+    return "".join(c for c in s if c.isdigit())
+
+
+# --------------------------------------------------------------------------- adres
+
+_ADRES_CEKIRDEK = re.compile(
+    r"\b(?:mahallesi|mahalle|mah|mh|caddesi|cadde|cad|cd|sokagi|sokak|sok|sk|bulvari|bulvar|blv"
+    r"|koyu|kooperatifi|sitesi|apartmani|apt|ap|yolu|meydani|kume\s*evleri|toki|osb|sanayi\s*sitesi)\b\.?"
+)
+_ADRES_EK = re.compile(
+    r"\b(?:no|numara|kapi\s*no|bina\s*no|daire|d|kat|k|blok|bl|ic\s*kapi)\s*[:.]?\s*\d+[a-z]?(?:\s*/\s*\d+[a-z]?)?\b"
+    r"|\b[a-z]\d?\s*blok\b|\b\d{5}\b"
+)
+_SOZCUK = re.compile(r"[^\W_]+(?:'[^\W\d_]+)?\.?")
+
+
+def _adresler(metin: str, s: str) -> list[Bulgu]:
+    parcalar: list[tuple[int, int, bool]] = []
+    for e in _ADRES_CEKIRDEK.finditer(s):
+        bas = _geri_tara(metin, s, e.start())
+        if bas < e.start():  # anahtar kelimenin önünde ad olmalı ("Cumhuriyet Mah.")
+            parcalar.append((bas, e.end(), True))
+    if not parcalar:
+        return []
+    for e in _ADRES_EK.finditer(s):
+        parcalar.append((e.start(), e.end(), False))
+    parcalar.sort()
+
+    kumeler: list[list[int | bool]] = []
+    for bas, son, cekirdek in parcalar:
+        if kumeler and bas - kumeler[-1][1] <= 3 or (
+            kumeler and re.fullmatch(r"[\s,./:-]*", s[kumeler[-1][1]:max(bas, kumeler[-1][1])])
+        ):
+            kumeler[-1][1] = max(kumeler[-1][1], son)
+            kumeler[-1][2] = kumeler[-1][2] or cekirdek
+        else:
+            kumeler.append([bas, son, cekirdek])
+
+    bulgular = []
+    for bas, son, cekirdek in kumeler:
+        if not cekirdek:
+            continue
+        son = _il_ile_uzat(s, son)
+        while son > bas and metin[son - 1] in " ,/-:":
+            son -= 1
+        bulgular.append(Bulgu(bas, son, "ADRES", metin[bas:son], 4))
+    return bulgular
+
+
+def _geri_tara(metin: str, s: str, konum: int) -> int:
+    """Adres anahtar kelimesinin önündeki adı (en çok 3 sözcük) kapsayacak başlangıcı bul."""
+    bas = konum
+    sol = list(_SOZCUK.finditer(s, max(0, konum - 60), konum))
+    buyuk_mod = None
+    for adet, e in enumerate(reversed(sol)):
+        if adet >= 5:
+            break
+        ara = s[e.end():bas]
+        if ara.strip(" ") not in ("", "."):
+            break
+        sozcuk = e.group().rstrip(".")
+        ozgun = metin[e.start():e.start() + len(sozcuk)]
+        if sozcuk in ADRES_DURAKLARI and not ozgun[:1].isupper():
+            break
+        if sozcuk in ADRES_DURAKLARI and adet > 0:
+            break
+        sayi = sozcuk[0].isdigit()
+        buyuk = ozgun[:1].isupper()
+        if buyuk_mod is None:
+            buyuk_mod = buyuk or sayi
+        elif buyuk_mod and not (buyuk or sayi):
+            break
+        elif not buyuk_mod and adet >= 2:
+            break
+        bas = e.start()
+    return bas
+
+
+def _il_ile_uzat(s: str, son: int) -> int:
+    """Adresin sonuna 'ilçe/il' ya da ', il' ekini kat."""
+    konum = son
+    for adim in range(3):
+        e = re.compile(r"[\s,/-]*([^\W\d_]+)").match(s, konum)
+        if not e or e.start(1) - son > 45:
+            break
+        sozcuk = e.group(1)
+        if sozcuk in ILLER:
+            return e.end()
+        if sozcuk in DURAKLAR - {"merkez"} or "." in s[konum:e.start(1)]:
+            break
+        konum = e.end()
+    return son
+
+
+# --------------------------------------------------------------------------- ad
+
+_AD_ONCU = re.compile(
+    r"(?:sayin|sn\.?|abone(?:miz)?|musteri(?:miz)?|adina|adi\s*soyadi|ad\s*soyad|isim|ismi|yetkilisi?|vekili"
+    r"|kiraci|malik|mal\s*sahibi|hak\s*sahibi|ben|adim|ismim|esi|oglu|kizi|babasi|annesi|kardesi"
+    r"|teknisyen|personel|gorevli|temsilci|operator|ilgili\s*kisi|irtibat|av\.|dr\.)\s*[:\-]?\s*$"
+)
+_AD_ARTCI = re.compile(r"\s+(?:bey|hanim|beyefendi|hanimefendi|amca|teyze|abi|abla|dayi|hoca|usta)\b")
+_AD_SOZCUK = re.compile(r"[^\W\d_]+")
+_AD_SAG = re.compile(r"(?:'\w+)?\s+(?:adina|isimli|adli|adindaki|isimindeki)\b")
+_YER_EKI = re.compile(r"\s+(?:ilcesi|ilcesinde|mahallesi|koyu|beldesi|merkez)\b")
+
+
+def _adlar(metin: str, s: str) -> list[Bulgu]:
+    sozcukler = list(_AD_SOZCUK.finditer(metin))
+    bulgular: list[Bulgu] = []
+    i = 0
+    while i < len(sozcukler):
+        e = sozcukler[i]
+        sz = s[e.start():e.end()]
+        ozgun = e.group()
+        buyuk = ozgun[:1].isupper()
+        serbest = sz not in DURAKLAR and sz not in ILLER and len(sz) > 1
+        ad_mi = sz in ADLAR and len(sz) > 1
+        onculu = bool(_AD_ONCU.search(s[max(0, e.start() - 25):e.start()]))
+        aday = ad_mi or (onculu and buyuk and serbest)
+        if not aday and buyuk and serbest:
+            # sözlükte olmayan ad: unvanla ("Rojda Hanım") ya da bilinen soyadla ("Rojda Kaya") gelir
+            sonraki = sozcukler[i + 1] if i + 1 < len(sozcukler) else None
+            bitisik = sonraki is not None and metin[e.end():sonraki.start()] == " "
+            if _AD_ARTCI.match(s, e.end()):
+                aday = True
+            elif bitisik and sonraki.group()[:1].isupper() and s[sonraki.start():sonraki.end()] in SOYADLAR:
+                aday = True
+        if not aday:
+            i += 1
+            continue
+
+        j = i + 1
+        tahmine_izin = not (sz in BELIRSIZ_ADLAR and not buyuk)
+        while j < len(sozcukler) and j - i < 4:
+            onceki, simdiki = sozcukler[j - 1], sozcukler[j]
+            if metin[onceki.end():simdiki.start()] not in (" ", "  ", "-"):
+                break
+            karar = _uzar(s, simdiki, ozgun, tahmine_izin)
+            if not karar:
+                break
+            j += 1
+            if karar == "tahmin":
+                break  # sözlük dışı küçük harfli soyad: en çok bir sözcük
+            if s[simdiki.start():simdiki.end()] in SOYADLAR and s[simdiki.start():simdiki.end()] not in ADLAR:
+                tahmine_izin = False
+        son = sozcukler[j - 1].end()
+        unvan = _AD_ARTCI.match(s, son)
+        sag_baglam = bool(unvan) or bool(_AD_SAG.match(s, son))
+        if _YER_EKI.match(s, son):
+            i += 1
+            continue
+        if j - i == 1 and ad_mi and not (onculu or sag_baglam) and sz in BELIRSIZ_ADLAR:
+            i += 1  # tek başına ve sıradan kelime olabilen ad ("güneş", "deniz") alınmaz
+            continue
+        if unvan:
+            son = unvan.end()  # "Elif Hanım" bütün olarak maskelenir
+        bulgular.append(Bulgu(e.start(), son, "AD", metin[e.start():son], 6))
+        i = j
+    return bulgular
+
+
+_FIIL_EKI = re.compile(
+    r"(?:di|du|ti|tu|mis|mus|yor|cek|cak|mak|mek|ip|up|rek|rak|ince|unca|sin|sun"
+    r"|nin|nun|in|un|den|dan|ten|tan|de|da|te|ta|ye|ya|yi|yu|ini|unu|sini|sunu)$"
+)
+
+
+def _uzar(s: str, e: re.Match, ilk_ozgun: str, tahmine_izin: bool = True) -> bool | str:
+    sz = s[e.start():e.end()]
+    ozgun = e.group()
+    if sz in DURAKLAR and sz not in SOYADLAR:
+        return False
+    # ardından adres anahtarı geliyorsa bu sözcük sokak/mahalle adıdır
+    if _ADRES_CEKIRDEK.match(s, e.end() + 1) or _ADRES_CEKIRDEK.match(s, e.end()):
+        return False
+    if sz in ADLAR or sz in SOYADLAR:
+        return True
+    if sz in ILLER or len(sz) < 3:
+        return False
+    if ozgun[:1].isupper():
+        return True
+    if ilk_ozgun.islower() and tahmine_izin:
+        # küçük harfle yazılmış metin: soyad sözlükte yoksa, fiil/hal eki taşımayan sözcük soyad sayılır
+        if sz.endswith(SOYAD_EKLERI) and len(sz) > 4:
+            return "tahmin"
+        if len(sz) > 3 and not _FIIL_EKI.search(sz):
+            return "tahmin"
+    return False
+
+
+# --------------------------------------------------------------------------- ana akış
+
+
+def _aday_bulgular(metin: str) -> list[Bulgu]:
+    s = sade(metin)
+    b: list[Bulgu] = []
+
+    def ekle(bas: int, son: int, tur: str, oncelik: int) -> None:
+        b.append(Bulgu(bas, son, tur, metin[bas:son], oncelik))
+
+    yasak = [(e.start(), e.end()) for e in _TARIH.finditer(metin)]
+
+    def tarih_ici(bas: int, son: int) -> bool:
+        return any(yb <= bas and son <= ys for yb, ys in yasak)
+
+    for e in _EPOSTA.finditer(metin):
+        ekle(e.start(), e.end(), "EPOSTA", 0)
+    for e in _IBAN.finditer(metin):
+        ekle(e.start(), e.end(), "IBAN", 0)
+    for e in _KART.finditer(metin):
+        ekle(e.start(), e.end(), "KART", 1 if d.luhn_gecerli(e.group()) else 3)
+
+    for e in _ONBIR.finditer(metin):
+        if d.tckn_gecerli(e.group()):
+            ekle(e.start(), e.end(), "TCKN", 1)
+        elif _TCKN_BAGLAM.search(s[max(0, e.start() - 30):e.start()]):
+            ekle(e.start(), e.end(), "TCKN", 2)
+
+    for e in _TEL.finditer(metin):
+        if tarih_ici(e.start(), e.end()):
+            continue
+        ham = _rakam(e.group())
+        on_ekli = len(ham) > 10 or not e.group()[0].isdigit()
+        ayracli = bool(re.search(r"[ ()-]", e.group()))
+        baglam = _baglam_turu(s, e.start(), e.end())
+        if baglam in ("TESISAT", "SOZLESME", "SAYAC", "VKN", "YOK") and not on_ekli:
+            continue
+        if not (on_ekli or ayracli) and baglam != "TEL" and d.vkn_gecerli(ham):
+            continue  # bitişik 10 hane, 5 ile başlıyor ve VKN hanesi tutuyor: aşağıda VKN olur
+        ekle(e.start(), e.end(), "TEL", 2)
+
+    for e in _ON.finditer(metin):
+        ham = _rakam(e.group())
+        baglam = _baglam_turu(s, e.start(), e.end())
+        if _VKN_BAGLAM.search(s[max(0, e.start() - 30):e.start()]) or baglam == "VKN":
+            ekle(e.start(), e.end(), "VKN", 2)
+        elif (baglam is None and d.vkn_gecerli(ham) and " " not in e.group()
+              and not _NOLU.match(s, e.end())):  # "X nolu yer" VKN değil, şebeke numarasıdır
+            ekle(e.start(), e.end(), "VKN", 3)
+
+    for e in _PLAKA.finditer(metin):
+        harf, rakam = e.group(3), e.group(5)
+        if len(harf) + len(rakam) > 6 or len(harf) + len(rakam) < 4:
+            continue
+        if any(c in "qwxQWX" for c in harf):
+            continue
+        yakin = s[max(0, e.start() - 40):e.end() + 25]
+        if harf.isupper() and sade(harf) not in {"tl", "kw", "kv", "nolu", "no", "tm", "km", "ad", "tr"}:
+            ekle(e.start(), e.end(), "PLAKA", 2)
+        elif _PLAKA_BAGLAM.search(yakin):
+            ekle(e.start(), e.end(), "PLAKA", 2)
+
+    # şebeke numaraları: bağlam kelimesiyle ya da bağlamsız uzun numara
+    adaylar = [(e.start(), e.end()) for e in _KIMLIK.finditer(metin)]
+    for e in _GRUPLU.finditer(metin):
+        if 7 <= len(_rakam(e.group())) <= 14:
+            adaylar.append((e.start(), e.end()))
+    for bas, son in adaylar:
+        if tarih_ici(bas, son):
+            continue
+        parca = metin[bas:son]
+        ham = _rakam(parca)
+        harfli = parca[0].isalpha()
+        gruplu = not harfli and len(ham) != len(parca)
+        baglam = _baglam_turu(s, bas, son)
+        if baglam == "YOK" or _BIRIM.match(s, son):
+            continue
+        if baglam in ("TESISAT", "SOZLESME", "SAYAC"):
+            onek = re.search(r"(?<![^\W_])[A-Z]{1,4}[ -]$", metin[max(0, bas - 6):bas]) if baglam == "SAYAC" else None
+            ekle(bas - len(onek.group()) if onek else bas, son, baglam, 2)
+        elif gruplu or baglam in ("TEL", "TCKN", "VKN"):
+            continue  # gruplu numara yalnız bağlamla alınır; diğer türler yukarıda işlendi
+        elif harfli:
+            onek = sade(parca.rstrip("0123456789- "))
+            if len(ham) >= 7 and onek not in {"tr", "no", "tl", "nolu", "tel", "tc", "fider", "trafo"}:
+                ekle(bas, son, "SAYAC", 4)
+        elif 8 <= len(ham) <= 12:
+            ekle(bas, son, "TESISAT", 5)  # bağlamsız uzun numara: kapalı tarafa düş
+
+    b.extend(_adresler(metin, s))
+    b.extend(_adlar(metin, s))
+    return b
+
+
+def tani(metin: str) -> list[Bulgu]:
+    """Metindeki kişisel verileri bul. Çakışmada öncelik, sonra uzunluk kazanır."""
+    adaylar = sorted(_aday_bulgular(metin), key=lambda x: (x.oncelik, -(x.son - x.bas), x.bas))
+    secilen: list[Bulgu] = []
+    for a in adaylar:
+        if a.son <= a.bas:
+            continue
+        if all(a.son <= k.bas or a.bas >= k.son for k in secilen):
+            secilen.append(a)
+    return sorted(secilen, key=lambda x: x.bas)
