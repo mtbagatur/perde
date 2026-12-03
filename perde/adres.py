@@ -21,10 +21,13 @@ CEKIRDEK = frozenset("""
 mah mahallesi mahalle mh cad cd caddesi cadde sk sok sokak sokagi bulvari bulvar blv bulv
 koyu mezrasi mezra mevkii mevki sitesi sit apartmani apt ap yolu meydani toki osb han hani
 carsisi pasaji plaza plazasi evleri konutlari kooperatifi cikmazi cikmaz kume beldesi
+yayla yaylasi yerleske yerleskesi kampus kampusu
 """.split())
 COKLU = [("organize", "sanayi", "bolgesi"), ("organize", "sanayi"), ("sanayi", "sitesi"),
          ("sanayi", "sit"), ("is", "merkezi"), ("is", "hani"), ("kume", "evleri"), ("kucuk", "sanayi")]
 EK = frozenset("no numara kapi daire d kat k blok bl parsel ada pafta ic dis".split())
+# donuk-v5: yalnız ardından sayı gelirse adres parçası ("Dükkan 4", "Ofis 12")
+EK_SAYILI = frozenset("dukkan dukkani magaza ofis giris oda".split())
 SIRA = frozenset("""birinci ikinci ucuncu dorduncu besinci altinci yedinci sekizinci dokuzuncu onuncu""".split())
 KISALTMA = CEKIRDEK | EK | {"no", "sit", "bulv", "blv", "mh", "mah", "cd", "cad", "sk", "sok", "apt", "ap", "osb"}
 
@@ -61,7 +64,7 @@ def adresler(metin: str, s: str, geri_tara) -> list[tuple[int, int]]:
                     aralik.append((bas, son))
             continue
         # "Ovacık/Tunceli", "Denizli/Pamukkale": il ile eğik çizgili çift
-        if i + 1 < len(tok) and s[sz[i].end():sz[i + 1].start()] == "/" and not t[0].isdigit():
+        if i + 1 < len(tok) and s[sz[i].end():sz[i + 1].start()].strip(" ") == "/" and not t[0].isdigit():
             o1, o2 = metin[sz[i].start()], metin[sz[i + 1].start()]
             if (tok[i + 1] in ILLER or t in ILLER) and o1.isupper() and o2.isupper():
                 aralik.append((sz[i].start(), _saga(metin, s, sz, tok, i + 1)))
@@ -111,13 +114,24 @@ def _saga(metin: str, s: str, sz, tok, i: int) -> int:
         o = metin[sz[j].start():sz[j].end()]
         buyuk = o[:1].isupper()
         if il_goruldu:
-            # ilden sonra yalnız "merkez" ya da tek bir ilçe adı
-            if t == "merkez" or (buyuk and t not in ADRES_DURAKLARI and t not in ADLAR and t not in CEKIRDEK
-                                 and (j + 1 >= len(tok) or not metin[sz[j + 1].start()].isupper()
-                                      or s[sz[j].end():sz[j + 1].start()].strip(" ") not in ("",))):
+            # ilden sonra: posta kodu, "merkez", yinelenen il ("Çorum Merkez / Çorum") ya da tek bir ilçe adı
+            if re.fullmatch(r"\d{5}", t):
                 son = sz[j].end()
+                break
+            if t == "merkez" or t in ILLER:
+                son = sz[j].end()
+                j += 1
+                continue
+            if (buyuk and t not in ADRES_DURAKLARI and t not in ADLAR and t not in CEKIRDEK
+                    and (j + 1 >= len(tok) or not metin[sz[j + 1].start()].isupper()
+                         or s[sz[j].end():sz[j + 1].start()].strip(" ") not in ("",))):
+                son = sz[j].end()
+                if (j + 1 < len(tok) and re.fullmatch(r"\d{5}", tok[j + 1])
+                        and s[sz[j].end():sz[j + 1].start()].strip(" ,") == ""):
+                    son = sz[j + 1].end()  # ilçeden sonra posta kodu
             break
-        if _guclu(t) or (len(t) == 1 and buyuk) or any(tuple(tok[j:j + len(c)]) == c for c in COKLU):
+        if (_guclu(t) or (len(t) == 1 and buyuk) or any(tuple(tok[j:j + len(c)]) == c for c in COKLU)
+                or (t in EK_SAYILI and j + 1 < len(tok) and tok[j + 1][0].isdigit())):
             son = sz[j].end()
             if s[son:son + 1] == "." and (t in KISALTMA or t[0].isdigit()) and j + 1 < len(tok) \
                     and s[son + 1:sz[j + 1].start()].strip() == "":
@@ -127,6 +141,12 @@ def _saga(metin: str, s: str, sz, tok, i: int) -> int:
             j += 1
             continue
         # zayıf sözcük: büyük harfli ad parçası (ya da küçük harfli metinde çekirdekten önceki ad)
+        if (buyuk and j + 1 < len(tok) and tok[j + 1] in ILLER
+                and s[sz[j].end():sz[j + 1].start()].strip(" ") in ("", "/", ",")):
+            son = sz[j].end()  # donuk-v5: il adından hemen önceki büyük harfli sözcük ilçedir ("Meram Konya")
+            bekleyen = 0
+            j += 1
+            continue
         if t in ADRES_DURAKLARI and t not in ("merkez",):
             break
         if not buyuk and not (j + 1 < len(tok) and (tok[j + 1] in CEKIRDEK or (j + 2 < len(tok) and tok[j + 2] in CEKIRDEK))):

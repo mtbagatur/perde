@@ -313,3 +313,190 @@ def test_v4_yapisal_adres(metin, beklenen):
 ])
 def test_v4_ad_yapisi(metin, beklenen):
     assert ("AD", beklenen) in bul(metin)
+
+
+# --------------------------------------------------------------------------- donuk-v5
+# Örnekler kör set 4 kaçak sınıflarından türetildi, değerler ve cümleler yeni.
+
+def _acik_rakam(metin):
+    """Maskelenmemiş rakam var mı."""
+    ortu = [False] * len(metin)
+    for b in tani(metin):
+        for i in range(b.bas, b.son):
+            ortu[i] = True
+    return "".join(c for c, o in zip(metin, ortu) if not o and c.isdigit())
+
+
+@pytest.mark.parametrize("metin", [
+    "Kayıt: 7316604281\nMühür: sağlam",
+    "KAYIT NO 58120934 / sayaç yerinde",
+    "Referans: 6602917735 ile eşleşti",
+    "takip: 902211874 numaralı abone",
+    "Kayıt: ELM201988304417\nEndeks: okunmadı",
+])
+def test_v5_belirsiz_kayit_kelimesi_maskeler(metin):
+    # 'emin değilsen maskele': kayıt/referans/takip numaranın kişisel olmadığını kanıtlamaz
+    assert _acik_rakam(metin.split("\n")[0]) == ""
+
+
+@pytest.mark.parametrize("metin", [
+    "başvuru no 2026004417 alındı",
+    "fatura no: 8817726401 ödendi",
+    "iş emri 5561002938 kapandı",
+    "Modem seri: HX4-6620-118374 değişti",
+])
+def test_v5_guclu_zararsiz_baglam_acik(metin):
+    assert bul(metin) == []
+
+
+@pytest.mark.parametrize("metin, rakam", [
+    ("numaram sıfır beş yüz kırk iki altı yüz on üç yirmi sekiz kırk dört", "05426132844"),
+    ("telefon sıfır beş üç iki dokuz yüz altmış bir otuz yedi elli", "05329613750"),
+    ("sıfır beş yüz altmış üç yüz yirmi dört sıfır sekiz on bir diye okudu", "05603240811"),
+    ("beş yüz otuz iki dört yüz kırk beş yetmiş bir doksan", "5324457190"),
+])
+def test_v5_bilesik_sozlu_sayi(metin, rakam):
+    from perde.rakam import zincirler
+    assert any(z.rakamlar == rakam for z in zincirler(metin))
+    sozluk = {"sifir", "bir", "iki", "uc", "dort", "bes", "alti", "yedi", "sekiz", "dokuz", "on", "yirmi",
+              "otuz", "kirk", "elli", "altmis", "yetmis", "seksen", "doksan", "yuz"}
+    ortu = [False] * len(metin)
+    for b in tani(metin):
+        for i in range(b.bas, b.son):
+            ortu[i] = True
+    acik = "".join(c if not o else " " for c, o in zip(metin, ortu))
+    assert not [w for w in sade(acik).split() if w in sozluk]
+
+
+@pytest.mark.parametrize("metin", [
+    "Abone TC: 612, 830, 447, 59 olarak kayıtlı",
+    "kimliğini 48 120, 993 15, 72 diye verdi",
+    "TCKN 503, 117, 284, 96",
+])
+def test_v5_virgullu_grup(metin):
+    assert _acik_rakam(metin) == ""
+
+
+def test_v5_virgullu_liste_tutar_acik():
+    assert bul("Endeksler 120, 340, 560 kWh olarak girildi.") == []
+
+
+@pytest.mark.parametrize("metin, beklenen", [
+    ("arabası 16 bt 4471 kapının önünde", "16 bt 4471"),
+    ("plakası 06 kzr 93 olan araç", "06 kzr 93"),
+    ("kamyonet 35 mf 2208 yolda kaldı", "35 mf 2208"),
+])
+def test_v5_kucuk_harf_plaka(metin, beklenen):
+    assert ("PLAKA", beklenen) in bul(metin)
+
+
+@pytest.mark.parametrize("metin", [
+    "15 ve 20 numaralı direkler",
+    "saat 08:45 RT-22 hattı",
+])
+def test_v5_plaka_degil(metin):
+    assert not [b for b in tani(metin) if b.tur == "PLAKA"]
+
+
+@pytest.mark.parametrize("metin, beklenen", [
+    ("Adres: Yıldırım Mah. Çınar Sk. No:8 Nilüfer/Bursa 16120. Teşekkürler",
+     "Yıldırım Mah. Çınar Sk. No:8 Nilüfer/Bursa 16120"),
+    ("Adres: Gazi Mah. 12. Sk. No:3 Kırşehir Merkez / Kırşehir. Kontrol edildi.",
+     "Gazi Mah. 12. Sk. No:3 Kırşehir Merkez / Kırşehir"),
+    ("Yer: Tepecik Mah. Lale Sk. No:4 D:2 Selçuklu Konya 42250, sayaç dışarıda",
+     "Tepecik Mah. Lale Sk. No:4 D:2 Selçuklu Konya 42250"),
+    ("Dükkan: Bakırcılar Çarşısı Kuyumcu Sk. No:7 Dükkan 3, Merkez / Tokat",
+     "Bakırcılar Çarşısı Kuyumcu Sk. No:7 Dükkan 3, Merkez / Tokat"),
+    ("Konum: Kaşıkçı Yaylası, Çayırbaşı Mezrası, İkizdere / Rize",
+     "Kaşıkçı Yaylası, Çayırbaşı Mezrası, İkizdere / Rize"),
+])
+def test_v5_adres_kuyrugu(metin, beklenen):
+    assert ("ADRES", beklenen) in bul(metin)
+
+
+@pytest.mark.parametrize("metin", [
+    "Sayaç seri: ABB8812739046 okundu",
+    "YENİ ZPA6604193821 TAKILDI",
+    "[Arayan] LGZ4 9 1 7 7 0 2 3 5 yazıyor",
+    "[Arayan] seri numaram ELMyedi iki dört sıfır dokuz bir bir sekiz",
+])
+def test_v5_bitisik_onek(metin):
+    acik = "".join(c for c in sade(metin) if c.isalpha())
+    ortu = [False] * len(metin)
+    for b in tani(metin):
+        for i in range(b.bas, b.son):
+            ortu[i] = True
+    # önek de maskeli olmalı
+    for onek in ("ABB", "ZPA", "LGZ", "ELM"):
+        i = metin.find(onek)
+        if i >= 0:
+            assert all(ortu[i:i + 3]), metin
+    assert _acik_rakam(metin) == ""
+
+
+@pytest.mark.parametrize("metin", [
+    "ELEKTRİK SAYACI DEĞİŞİM FORMU\nTarih: 02.11.2026",
+    "MAİL ADRESİ DE YANLIŞ GİRİLMİŞ",
+    "TL 1.880 BAĞLANTI PAYI KART İLE ÖDENDİ",
+    "Alan: Abone Adı\nDeğer: bilinmiyor",
+    "SAYAÇ OKUMA / DEĞİŞİM\nOkuyucu: belirtilmedi",
+    "Sayın İlgili,\n\nTalebiniz alınmıştır.",
+    "Sayın Müdürüm, rapor ektedir.",
+    "Sayın Genel Müdür, bilgilerinize sunarız.",
+    "Sayın Mahkemeye sunulmuştur.",
+    "6098 sayılı Türk Borçlar Kanunu'nun 100. maddesi",
+    "İzmir 2. Asliye Hukuk Mahkemesi'nin kararı",
+    "Elektrik Piyasası Yönetmeliği'nin 27. maddesi",
+    "Tüketici Hakem Heyeti'nin kararı",
+    "Haklısın, Excel'de sütun kaymış.",
+    "ABONE İMZA YOK. SONUÇ: TAMAMLANDI",
+    "Kurumsal abone Akdeniz Tekstil A.Ş. başvurdu",
+    "kısa hat 0850 455 0 210 üzerinden ulaşılabilir",
+])
+def test_v5_yanlis_alarm_yok(metin):
+    assert [b for b in tani(metin) if b.tur in ("AD", "TEL")] == []
+
+
+@pytest.mark.parametrize("metin, beklenen", [
+    ("Sayın Nurhan Kalkan, başvurunuz alındı", "Nurhan Kalkan"),
+    ("ABONE: ŞÜKRÜ DEMİRTAŞ", "ŞÜKRÜ DEMİRTAŞ"),
+    ("Okuyucu: Berfin Tunç", "Berfin Tunç"),
+    ("Teknisyen: Rojhat Kılıç", "Rojhat Kılıç"),
+])
+def test_v5_ad_hala_yakalanir(metin, beklenen):
+    assert ("AD", beklenen) in bul(metin)
+
+
+def _acik_sozlu(metin):
+    """Maskelenmemiş sözlü rakam kelimeleri."""
+    sozluk = {"sifir", "bir", "iki", "uc", "dort", "bes", "alti", "yedi", "sekiz", "dokuz", "on", "yirmi",
+              "otuz", "kirk", "elli", "altmis", "yetmis", "seksen", "doksan", "yuz"}
+    ortu = [False] * len(metin)
+    for b in tani(metin):
+        for i in range(b.bas, b.son):
+            ortu[i] = True
+    acik = "".join(c if not o else " " for c, o in zip(metin, ortu))
+    return [w for w in sade(acik).replace(",", " ").replace(".", " ").split() if w in sozluk]
+
+
+@pytest.mark.parametrize("metin", [
+    "numaram sıfır beş otuz iki ee dört yüz elli yedi şey on iki kırk",
+    "sıfır beş kırk dört... yedi yüz otuz bir, ıı, altmış sekiz doksan iki diye söyledi",
+])
+def test_v5_dolgu_sozcuklu_sozlu_numara(metin):
+    assert _acik_sozlu(metin) == []
+
+
+def test_v5_sozlu_tutar_acik():
+    assert bul("fatura iki yüz elli lira geldi üç yüz kırk kilovat yazıyor") == []
+
+
+def test_v5_ilce_il_kuyrugu_durak_sozcuk_olsa_da():
+    metin = "Adres: Mevlana Mah. Gül Sk. No:5 D:11 Meram Konya 42090 dedi"
+    assert ("ADRES", "Mevlana Mah. Gül Sk. No:5 D:11 Meram Konya 42090") in bul(metin)
+
+
+def test_v5_cumle_basi_cekirdek_onceki_cumleyi_almaz():
+    metin = "Montaj için Doç. Dr. Selin Aktaş görevlendirilmiştir. Kampüs trafosu hazır."
+    assert ("AD", "Selin Aktaş") in bul(metin)
+    assert not [b for b in tani(metin) if b.tur == "ADRES"]

@@ -45,15 +45,15 @@ _IBAN = re.compile(r"(?<![A-Za-z0-9])TR(?:[ ]?\d){20,30}(?!\d)", re.I)  # doğru
 _KART = re.compile(r"(?<!\d)\d{4}([ -]?)\d{4}\1\d{4}\1\d{4}(?!\d)")
 _TEL_ON = r"(?:\+\s?90|0090|90|0)"
 _TEL = re.compile(
-    rf"(?<![\d+(])(?:\(?{_TEL_ON}[ -]?\(?[2-58]\d{{2}}\)?|\(?5\d{{2}}\)?)"
+    rf"(?<![\w+(])(?:\(?{_TEL_ON}[ -]?\(?[2-58]\d{{2}}\)?|\(?5\d{{2}}\)?)"
     r"[ -]?\d{3}[ -]?\d{2}[ -]?\d{2}(?!\d)"
 )
 _DAHILI = re.compile(r"\s*(?:dahili|dah\.|ext\.?)\s*:?\s*\d{1,5}\b")
 _TARIH = re.compile(
     r"(?<!\d)(?:\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\d{4}[./-]\d{1,2}[./-]\d{1,2}|\d{1,2}[:.]\d{2}(?::\d{2})?)(?!\d)"
 )
-_ONBIR = re.compile(r"(?<![\d+])[1-9]\d{2}(?:[ ]?\d){8}(?!\d)")
-_ON = re.compile(r"(?<![\d+])\d{3}(?:[ ]?\d){7}(?!\d)")
+_ONBIR = re.compile(r"(?<![\w+])[1-9]\d{2}(?:[ ]?\d){8}(?!\d)")
+_ON = re.compile(r"(?<![\w+])\d{3}(?:[ ]?\d){7}(?!\d)")
 _PLAKA = re.compile(
     r"(?<![\w-])(0[1-9]|[1-7]\d|8[01])([ -]?)([A-Za-z]{1,3})([ -]?)(\d{2,5})(?![\w-])"
 )
@@ -61,6 +61,9 @@ _PLAKA = re.compile(
 _TCKN_BAGLAM = re.compile(r"(?:t\.?\s?c\.?(?:\s*kimlik)?|tckn|kimlik)\s*(?:no|numara\w*|nosu)?\s*[:.]?\s*\w{0,8}\s*$")
 _VKN_BAGLAM = re.compile(r"(?:vkn|vergi\s*(?:kimlik\s*)?(?:no|numara\w*)|v\.?\s?no|vergi)\s*[:.]?\s*\w{0,8}\s*$")
 _PLAKA_BAGLAM = re.compile(r"plaka|arac|tasit|otomobil|kamyon")
+_PLAKA_HARF_DEGIL = frozenset(
+    "tl kw kv nolu no tm km ad tr ve ile de da ya ki mi mu cm mm kg gr lt dk sn sa ay yil gun adet m mt kwh"
+    " kva saat nci inci uncu ncu".split())
 
 # --------------------------------------------------------------------------- şebeke numaraları
 
@@ -75,10 +78,12 @@ _ANAHTAR = [
     ("TCKN", r"\bt\.?\s?c\.?\s*(?:kimlik)?\s*(?:no|numara)\w*|tckn|kimlik\s*no\w*"),
     ("VKN", r"vkn|vergi\s*(?:kimlik\s*)?(?:no|numara)\w*"),
     ("TEL", r"telefon\w*|\btel\b|\bcep\b|gsm|numaradan|numarali\s+hat"),
-    ("YOK", r"basvuru\w*|cagri\w*|kayit\w*|takip\w*|referans\w*|talep\w*|sikayet\w*|dosya\w*"
+    # donuk-v5: kayit/takip/referans/id çıkarıldı ('emin değilsen maskele'): bu kelimeler numaranın
+    # kişisel olmadığını kanıtlamaz (kör set 4: "Kayıt: <tesisat no>" 8 enerji kaçağı)
+    ("YOK", r"modem\w*(?:\s*seri\w*(?:\s*no\w*)?)?|muhur\w*|basvuru\w*|cagri\w*|talep\w*|sikayet\w*|dosya\w*"
             r"|protokol\w*|tutanak\w*|fatura\w*|muracaat\w*|dilekce\w*|is\s*emri\w*|ariza\w*"
             r"|ihbar\w*|bildirim\w*|siparis\w*|islem\w*|dekont\w*|makbuz\w*|evrak\w*|karar\w*"
-            r"|trafo\w*|fider\w*|direk\w*|hat\s*no\w*|madde\w*|sayili|personel\w*|sicil\w*|\bid\b"),
+            r"|trafo\w*|fider\w*|direk\w*|hat\s*no\w*|madde\w*|sayili|personel\w*|sicil\w*"),
 ]
 _ANAHTAR_RE = re.compile("|".join(f"(?P<{t}>{p})" for t, p in _ANAHTAR))
 _SONRA = re.compile(
@@ -117,7 +122,7 @@ def _baglam_turu(s: str, bas: int, son: int) -> str | None:
         tur = _anahtar_turu(e)
         if tur == "YOK":
             kelime = re.match(r"\w*", pencere[e.start():]).group()
-            if re.fullmatch(r"[\s:#.,-]*", ara) and not re.search(r"(?:da|de|ta|te|dan|den|tan|ten|li|lu)$", kelime):
+            if re.fullmatch(r"[\s:#.,-]*(?:[a-z]{1,4}\d?-?)?", ara) and not re.search(r"(?:da|de|ta|te|dan|den|tan|ten|li|lu)$", kelime):
                 return "YOK"
             continue
         return tur
@@ -198,6 +203,9 @@ def _geri_tara(metin: str, s: str, konum: int) -> int:
         if ara.strip(" ") not in ("", "."):
             break
         sozcuk = e.group().rstrip(".")
+        if (e.group().endswith(".") and len(sozcuk) > 4 and not sozcuk[0].isdigit()
+                and sozcuk not in _adres.KISALTMA):
+            break  # donuk-v5: cümle sonu ("…görevlendirilmiştir. Kampüs…"); önceki cümle adres adı değildir
         ozgun = metin[e.start():e.start() + len(sozcuk)]
         if sozcuk in ADRES_DURAKLARI and not ozgun[:1].isupper():
             break
@@ -234,7 +242,7 @@ def _il_ile_uzat(s: str, son: int) -> int:
 # --------------------------------------------------------------------------- ad
 
 _AD_ONCU = re.compile(
-    r"(?:sayin|sn\.?|abone(?:miz)?|musteri(?:miz)?|adina|adi\s*soyadi|ad\s*soyad|isim|ismi|yetkilisi?|vekili"
+    r"(?<![^\W\d_])(?:sayin|sn\.?|abone(?:miz)?|musteri(?:miz)?|adina|adi\s*soyadi|ad\s*soyad|isim|ismi|yetkilisi?|vekili"
     r"|kiraci|malik|mal\s*sahibi|hak\s*sahibi|ben|adim|ismim|esi|oglu|kizi|babasi|annesi|kardesi"
     r"|teknisyen|personel|gorevli|temsilci|operator|ilgili\s*kisi|irtibat|av\.|dr\.)\s*[:\-]?\s*$"
 )
@@ -242,6 +250,16 @@ _AD_ARTCI = re.compile(r"\s+(?:bey|hanim|beyefendi|hanimefendi|amca|teyze|abi|ab
 _AD_SOZCUK = re.compile(r"[^\W\d_]+")
 _AD_SAG = re.compile(r"(?:'\w+)?\s+(?:adina|isimli|adli|adindaki|isimindeki)\b")
 _YER_EKI = re.compile(r"\s+(?:ilcesi|ilcesinde|mahallesi|koyu|beldesi|merkez)\b")
+# donuk-v5: ad olamayacak unvan, kurum, mevzuat, form alanı ve teknik sözcükler (kör set 4 yanlış alarmları)
+_AD_DEGIL = re.compile(
+    r"mudur\w*|ilgili\w*|yetkili\w*|mahkeme\w*|baskan\w*|heyet\w*|kanun\w*|yonetmeli[kg]\w*|kurul\w*|kurum\w*"
+    r"|genel|teknik|hizmet\w*|form\w*|tutana[kg]\w*|imza\w*|sonuc\w*|deger\w*|adi|soyadi|unvan\w*|tale[pb]\w*"
+    r"|okuyucu\w*|excel|word|sirket\w*|bakanli[kg]\w*|universite\w*|fakulte\w*|belediye\w*|teblig\w*"
+    r"|mevzuat\w*|muhur\w*|sayac\w*|endeks\w*|kablo\w*|pano\w*|trafo\w*|fatura\w*|odeme\w*|tutar\w*"
+    r"|kesinti\w*|ariza\w*|bulgu\w*|aciklama\w*|durum\w*|tarih\w*|islem\w*"
+)
+_IYELIK = re.compile(r"(?:yi|yu|ini|unu|sini|sunu)$")
+_SIRKET_EKI = re.compile(r"\s+(?:A\.\s?Ş\.?|A\.S\.|AŞ\b|Ltd\b|LTD\b|Şti\b|ŞTİ\b)")
 
 
 def _adlar(metin: str, s: str) -> list[Bulgu]:
@@ -253,7 +271,8 @@ def _adlar(metin: str, s: str) -> list[Bulgu]:
         sz = s[e.start():e.end()]
         ozgun = e.group()
         buyuk = ozgun[:1].isupper()
-        serbest = sz not in DURAKLAR and sz not in ILLER and len(sz) > 1
+        serbest = (sz not in DURAKLAR and sz not in ILLER and len(sz) > 1 and not _AD_DEGIL.fullmatch(sz)
+                   and not re.match(r" ?:", metin[e.end():e.end() + 2]))  # "Okuyucu:", "Değer:" alan etiketidir
         ad_mi = sz in ADLAR and len(sz) > 1
         onculu = bool(_AD_ONCU.search(s[max(0, e.start() - 25):e.start()]))
         aday = ad_mi or (onculu and buyuk and serbest)
@@ -263,7 +282,8 @@ def _adlar(metin: str, s: str) -> list[Bulgu]:
             bitisik = sonraki is not None and metin[e.end():sonraki.start()] == " "
             if _AD_ARTCI.match(s, e.end()):
                 aday = True
-            elif bitisik and sonraki.group()[:1].isupper() and s[sonraki.start():sonraki.end()] in SOYADLAR:
+            elif (bitisik and sonraki.group()[:1].isupper() and s[sonraki.start():sonraki.end()] in SOYADLAR
+                  and not (ozgun.isupper() and len(sz) > 3 and _IYELIK.search(sz))):  # "KATILIM PAYI KART"
                 aday = True
         if not aday and serbest and i + 1 < len(sozcukler):
             # ayraçlarla çevrili, tek başına duran "bilinmeyen-ad soyad" çifti: "...; duru aydın; ..."
@@ -300,6 +320,9 @@ def _adlar(metin: str, s: str) -> list[Bulgu]:
         if _YER_EKI.match(s, son):
             i += 1
             continue
+        if _SIRKET_EKI.match(metin, son):
+            i = j  # "Akdeniz Tekstil A.Ş.": şirket adı, kişi değil
+            continue
         if j - i == 1 and ad_mi and not (onculu or sag_baglam) and sz in BELIRSIZ_ADLAR:
             i += 1  # tek başına ve sıradan kelime olabilen ad ("güneş", "deniz") alınmaz
             continue
@@ -320,7 +343,7 @@ def _adlar(metin: str, s: str) -> list[Bulgu]:
             bulgular.append(Bulgu(e.start(), e.end(), "AD", e.group(), 6))  # "KURT, Şehriban"
     for e in _KESMELI.finditer(metin):
         sz = s[e.start(1):e.end(1)]
-        if (len(sz) >= 4 and sz not in _KESME_DEGIL and _soyad_olabilir(sz)
+        if (len(sz) >= 4 and sz not in _KESME_DEGIL and not _AD_DEGIL.fullmatch(sz) and _soyad_olabilir(sz)
                 and not e.group(1).isupper() and not any(x.bas <= e.start() < x.son for x in bulgular)):
             bulgular.append(Bulgu(e.start(1), e.end(1), "AD", e.group(1), 6))  # "Kocatürk’ten"
     return sorted(bulgular, key=lambda x: x.bas)
@@ -341,7 +364,7 @@ def _sola_uzat(metin: str, s: str, bulgular: list[Bulgu]) -> list[Bulgu]:
             if not e:
                 break
             sz = sade(e.group(1))
-            if sz in DURAKLAR or sz in ILLER or sz in _SOYAD_DEGIL or sz in _adres.CEKIRDEK or _FIIL_EKI.search(sz) and sz not in ADLAR:
+            if _AD_DEGIL.fullmatch(sz) or sz in DURAKLAR or sz in ILLER or sz in _SOYAD_DEGIL or sz in _adres.CEKIRDEK or _FIIL_EKI.search(sz) and sz not in ADLAR:
                 break
             onceki = metin[:bas - len(e.group())].rstrip(" ")
             if not onceki or onceki[-1] in ".!?:\n":
@@ -435,6 +458,8 @@ def _aday_bulgular(metin: str) -> list[Bulgu]:
         if tarih_ici(e.start(), e.end()):
             continue
         ham = _rakam(e.group())
+        if _rakam_k._kurumsal_850(ham):
+            continue  # 0850: kurumsal hat, kişisel değil
         on_ekli = len(ham) > 10 or not e.group()[0].isdigit()
         ayracli = bool(re.search(r"[ ()-]", e.group()))
         baglam = _baglam_turu(s, e.start(), e.end())
@@ -460,11 +485,16 @@ def _aday_bulgular(metin: str) -> list[Bulgu]:
             continue
         if any(c in "qwxQWX" for c in harf):
             continue
+        if re.search(r"\d[:.]$", metin[:e.start()]):
+            continue  # "08:45 RT-22": saatin dakikası, il kodu değil
         yakin = s[max(0, e.start() - 40):e.end() + 25]
-        if harf.isupper() and sade(harf) not in {"tl", "kw", "kv", "nolu", "no", "tm", "km", "ad", "tr"}:
+        if sade(harf) in _PLAKA_HARF_DEGIL or _BIRIM.match(s, e.end()):
+            if _PLAKA_BAGLAM.search(yakin) and sade(harf) not in {"ve", "ile", "de", "da"}:
+                ekle(e.start(), e.end(), "PLAKA", 2)
+        elif harf.isupper():
             ekle(e.start(), e.end(), "PLAKA", 2)
-        elif _PLAKA_BAGLAM.search(yakin):
-            ekle(e.start(), e.end(), "PLAKA", 2)
+        elif _PLAKA_BAGLAM.search(yakin) or (e.group(2) == " " and e.group(4) == " "):
+            ekle(e.start(), e.end(), "PLAKA", 2)  # donuk-v5: küçük harfli "34 ar 986" (emin değilsen maskele)
 
     # şebeke numaraları: bağlam kelimesiyle ya da bağlamsız uzun numara
     adaylar = [(e.start(), e.end()) for e in _KIMLIK.finditer(metin)]
@@ -477,6 +507,8 @@ def _aday_bulgular(metin: str) -> list[Bulgu]:
         parca = metin[bas:son]
         ham = _rakam(parca)
         harfli = parca[0].isalpha()
+        if not harfli and _rakam_k._kurumsal_850(ham):
+            continue
         gruplu = not harfli and len(ham) != len(parca)
         baglam = _baglam_turu(s, bas, son)
         if baglam == "YOK" or _BIRIM.match(s, son):
@@ -514,11 +546,28 @@ def _adres_birlesik(metin: str, s: str) -> list[Bulgu]:
             birlesik[-1][1] = max(birlesik[-1][1], son)
         else:
             birlesik.append([bas, son])
-    return [Bulgu(bas, son, "ADRES", metin[bas:son], 4) for bas, son in birlesik]
+    # donuk-v5: iki adres parçası arasında yalnız büyük harfli sözcük/sayı varsa ("…Kampüsü, Yurt Binası C,
+    # Yenimahalle / Ankara") tek adrestir; alan etiketi (":") ya da küçük harfli sözcük köprüyü keser
+    kopru: list[list[int]] = []
+    for a in birlesik:
+        if kopru:
+            g = metin[kopru[-1][1]:a[0]]
+            ara_sozcuk = re.findall(r"[^\W_]+", g)
+            if (len(g) <= 45 and not re.search(r"[:;!?]", g) and ara_sozcuk
+                    and all(w[0].isupper() or w[0].isdigit() for w in ara_sozcuk)):
+                kopru[-1][1] = a[1]
+                continue
+        kopru.append(a)
+    for a in kopru:  # il adından sonra gelen posta kodu adresin parçasıdır
+        pk = re.match(r"[ ,\-]{0,3}\d{5}(?!\d)", metin[a[1]:a[1] + 9])
+        son_sozcuk = re.search(r"([^\W\d_]+)\W*$", s[a[0]:a[1]])
+        if pk and son_sozcuk and (son_sozcuk.group(1) in ILLER or son_sozcuk.group(1) == "merkez"):
+            a[1] += pk.end()
+    return [Bulgu(bas, son, "ADRES", metin[bas:son], 4) for bas, son in kopru]
 
 
 _SAYISAL = {"TCKN", "VKN", "IBAN", "TEL", "TESISAT", "SOZLESME", "SAYAC", "KART", "PLAKA"}
-_ONEK = re.compile(r"(?<![^\W_])([A-ZÇĞİÖŞÜ]{2,4})[ -]$")
+_ONEK = re.compile(r"(?<![^\W_])([A-ZÇĞİÖŞÜ]{2,4})([ -]?)$")
 
 
 def _zincirle(metin: str, secilen: list[Bulgu]) -> list[Bulgu]:
@@ -538,7 +587,7 @@ def _zincirle(metin: str, secilen: list[Bulgu]) -> list[Bulgu]:
         son = max([z.son] + [k.son for k in ortak])
         tur = ortak[0].tur if ortak else _rakam_k.zincir_turu(z.rakamlar, baglam)
         onek = _ONEK.search(metin[max(0, bas - 6):bas])
-        if onek and sade(onek.group(1)) not in _ONEK_DEGIL and not z.sozlu:
+        if onek and sade(onek.group(1)) not in _ONEK_DEGIL and (not z.sozlu or not onek.group(2)):
             bas -= len(onek.group())  # "BYL-47861723": üretici önekli seri no
             if not ortak and baglam is None:
                 tur = "SAYAC"
@@ -556,5 +605,19 @@ def tani(metin: str) -> list[Bulgu]:
             continue
         if all(a.son <= k.bas or a.bas >= k.son for k in secilen):
             secilen.append(a)
+        elif a.tur in ("AD", "ADRES"):
+            # donuk-v5 (kapalı tarafa düş): çakışmada kaybeden ad/adres adayının açıkta kalan parçası da
+            # maskelenir ("Elif [Yücel …]": adres "Yücel"i aldıysa "Elif" açıkta kalmasın)
+            parcalar = [(a.bas, a.son)]
+            for k in secilen:
+                parcalar = [(b, s_) for pb, ps in parcalar
+                            for b, s_ in ((pb, min(ps, k.bas)), (max(pb, k.son), ps)) if s_ > b]
+            for pb, ps in parcalar:
+                while pb < ps and not metin[pb].isalnum():
+                    pb += 1
+                while ps > pb and not metin[ps - 1].isalnum():
+                    ps -= 1
+                if re.search(r"[^\W\d_]{2}", metin[pb:ps]):
+                    secilen.append(Bulgu(pb, ps, a.tur, metin[pb:ps], a.oncelik))
     secilen = _zincirle(metin, secilen)
     return sorted(secilen, key=lambda x: x.bas)
