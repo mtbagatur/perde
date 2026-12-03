@@ -144,7 +144,35 @@ ocak şubat mart nisan mayıs haziran temmuz ağustos eylül ekim kasım aralık
 ticaret sanayi inşaat tekstil market gıda belediye belediyesi üniversitesi hastanesi okulu
 camii bankası bank müdürlük vd amca teyze abi abla dayı hoca değil yok var evet hayır
 hizmetleri hizmeti temsilcisi ilişkileri memnuniyeti numarası bilgileri kaydı durumu
+konum lokasyon teslim borçlu alacaklı
 dicle toroslar başkent boğaziçi uludağ sakarya meram akdeniz gediz aras fırat çoruh vangölü
 """)
 
 ADRES_DURAKLARI = DURAKLAR - _k("merkez bey hanım gün ay yıl il ilçe köy")
+
+
+# donuk-v4: ad sözlüğü genişletmesi (kör set 3 kaçakları adların sözlükte olmamasından; liste bölgesel
+# ve kuşak çeşitliliğiyle genişletildi). Sıradan kelime de olanlar BELIRSIZ_ADLAR'a eklendi.
+ADLAR = ADLAR | _k("""
+abdi abidin abuzer adalet afet afife ahu akin alev alime alize altan amine arife arslan asaf
+asuman atif atiye ayfer aygul aygun aysima aysu aytekin aytul azime bayezid bedia bedrettin
+behiye behzat belma benan berrin besime beyhan bihter bilgehan bircan burcin cafer cagla
+canberk cansel cavit cebrail cemalettin cemil cemre cevahir ceyda ceylan cihangir cuneyd
+demirhan derin dervis dilber dilovan dundar durdane ebu ebubekir edibe edip eflin elanur elmas
+ender enis ergul ertan esen eser esila esin eyyup fadil fahrettin fazilet ferhan fethi fevziye
+fikriye firdevs gaffar gani gaye gazal gulbin gulcihan guldane guldeniz gulfem gulnur gultekin
+gulumser gunay guray gursel habibe hadi hafize hakki halis hamdullah hamiyet hanefi harika
+hasbi hasret hayrettin hazal hezal hicran hilmiye hira ikbal ilkiz isik isil ismet izzettin
+kadem kadri kamuran karani kemalettin kerime kiymet kubilay kudret latife lokman macit mahinur
+mahmure mehdiye mehmetcan melda menderes meral merdan mestan meva mevlude mihriban mikail
+mizgin mualla muhterem mukadder mursel muslum mustafakemal nazmiye nebi nedime nefise nese
+nesibe nesim nevriye nezaket nezihe nihan nurdan nurhayat oguzcan oyku pembe peyami rahime
+rasime reside rifat roza rustu ruveyda saim salim samiye sefik sefika sehriban semiha semsi
+serdal serra sertac seyfi seyhan seyit seyyit sezen sirin sirri sozdar sumeyye tahire tahsin
+talip tayyar tayyip tezcan ulfet ummet unzile ural vehbi vesile veysel vicdan vural yeliz
+yildiray zahit zekai zeyno zubeyir zuhal zuhre zulal
+""")
+BELIRSIZ_ADLAR = BELIRSIZ_ADLAR | _k("""
+isik elmas nese adalet harika pembe esen derin kudret hasret gaye nehir afet arslan ceylan altan
+vicdan fazilet nezaket ummet kiymet ikbal sirin hadi eser ural menderes demet seyhan cemre
+""")

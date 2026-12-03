@@ -240,3 +240,76 @@ def test_telefon_parantez_ve_dahili(metin, deger):
 ])
 def test_saglamasi_bozuk_gruplu_onbir_hane(metin, deger):
     assert any(m == deger for _, m in bul(metin))
+
+
+# --------------------------------------------------------------------------- donuk-v4
+# Örnekler yeni yazıldı; kör set 3'ten kopya değil. Kural değil biçimden bağımsız katman sınanır.
+
+@pytest.mark.parametrize("metin, beklenen", [
+    ("numarası 0542.318.66.19 olarak geçti", "0542.318.66.19"),
+    ("TC 318.405.229.71 olarak verdi", "318.405.229.71"),
+    ("müşteri: 0505 7712 384 temsilci: tamam", "0505 7712 384"),
+    ("müşteri: 27 488 913 06 5 temsilci: teşekkürler", "27 488 913 06 5"),
+    ("sabit hat 322 417 90 63 ile ulaşılır", "322 417 90 63"),
+    ("ikinci kart 5170 4412 9933 018 numaralı", "5170 4412 9933 018"),
+    ("sayaç 4471-0029-18 değişti", "4471-0029-18"),
+])
+def test_v4_bicimden_bagimsiz_rakam_zinciri(metin, beklenen):
+    assert any(m == beklenen for _, m in bul(metin))
+
+
+def test_v4_sozle_soylenen_numara():
+    m = "temsilci: numaranızı alayım müşteri: sıfır beş üç iki dört dört yedi bir sekiz iki altı tamam"
+    assert ("TEL", "sıfır beş üç iki dört dört yedi bir sekiz iki altı") in bul(m)
+    m = "müşteri: abone numaram yedi dört bir sekiz elli üç iki dokuz"
+    assert any("yedi dört bir sekiz elli üç iki dokuz" == x for _, x in bul(m))
+    assert bul("ben yetmiş yaşındayım bir iki gün sonra ararım") == []
+
+
+@pytest.mark.parametrize("metin, beklenen", [
+    ("Sökülen MKS-7710293384 depoya gitti", ("SAYAC", "MKS-7710293384")),
+    ("takılan TRV 55120934 mühürlendi", ("SAYAC", "TRV 55120934")),
+])
+def test_v4_onekli_seri_no(metin, beklenen):
+    assert beklenen in bul(metin)
+
+
+@pytest.mark.parametrize("metin", [
+    "Toplam 14.882,50 TL, tüketim 3.412 kWh, 01.10.2025-31.10.2025 dönemi, saat 08.30-17.30 arası.",
+    "2025/3318 E. sayılı icra dosyası, 6100 sayılı HMK madde 119 uyarınca işlem yapıldı.",
+    "İş emri 7741029934 kapatıldı, trafo TR-2291 pano P-14 direk 118 kontrol edildi.",
+    "Kart 545616******7712 ve TC 123******45 maskeli göründü; 444 1 212 aranabilir.",
+    "EPDK kararı 12345 sayılı, KDV %20, 1.234.567 kWh yıllık tüketim, 1.250.000,00 TL alacak.",
+    "dosya 2024-8812 ile birleşti, kayıt 2025 4471 E. olarak açıldı",
+    "Saha ekibi Güneş Enerjisi panelini 12 adet olarak raporladı.",
+])
+def test_v4_zararsiz_sayilar_acik_kalir(metin):
+    assert bul(metin) == []
+
+
+@pytest.mark.parametrize("metin, beklenen", [
+    ("Yer: Bağlarbaşı Köyü Çeşme Mevkii Ardanuç/Artvin, bekçi bilgi verdi.",
+     "Bağlarbaşı Köyü Çeşme Mevkii Ardanuç/Artvin"),
+    ("Adres: Kemeraltı Çarşısı Bakırcılar Hanı Kat:2 No:14 Konak/İzmir. Ödeme yapıldı.",
+     "Kemeraltı Çarşısı Bakırcılar Hanı Kat:2 No:14 Konak/İzmir"),
+    ("işyeri ikitelli organize sanayi bölgesi dördüncü cadde numara 7 başakşehir istanbul dedi",
+     "ikitelli organize sanayi bölgesi dördüncü cadde numara 7 başakşehir istanbul"),
+    ("Teslim: Atatürk Bulv. 118/4 Çankaya/Ankara, imza alındı.", "Atatürk Bulv. 118/4 Çankaya/Ankara"),
+    ("Konum Sarıgöl Mezrası Kulp/Diyarbakır; sayaç 4 adet.", "Sarıgöl Mezrası Kulp/Diyarbakır"),
+    ("İşyeri Akçay Sanayi Sit. C Blok No:3 Bolu Merkez, kapalı.", "Akçay Sanayi Sit. C Blok No:3 Bolu Merkez"),
+    ("ofis Levent Mah. Gonca Sk. Kule Plaza Kat 9 Beşiktaş/İstanbul adresinde",
+     "Levent Mah. Gonca Sk. Kule Plaza Kat 9 Beşiktaş/İstanbul"),
+])
+def test_v4_yapisal_adres(metin, beklenen):
+    assert ("ADRES", beklenen) in bul(metin)
+
+
+@pytest.mark.parametrize("metin, beklenen", [
+    ("Müşteri Halit Dere aradı", "Halit Dere"),
+    ("bekçi Selahattin Ok bilgi verdi", "Selahattin Ok"),
+    ("borçlu YAZICI, Melek. Ref eklendi", "YAZICI, Melek"),
+    ("Borçlu DOĞRUER, Hümeyra icra dosyası", "DOĞRUER, Hümeyra"),
+    ("yönetici Cansel Tokgöz kapıyı açtı", "Cansel Tokgöz"),
+])
+def test_v4_ad_yapisi(metin, beklenen):
+    assert ("AD", beklenen) in bul(metin)

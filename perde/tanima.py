@@ -9,7 +9,9 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from . import adres as _adres
 from . import dogrulama as d
+from . import rakam as _rakam_k
 from .metin import sade
 from .sozluk import (
     ADLAR,
@@ -270,7 +272,8 @@ def _adlar(metin: str, s: str) -> list[Bulgu]:
             sag = metin[sonraki.end():].lstrip(" ")
             if (metin[e.end():sonraki.start()] == " " and s[sonraki.start():sonraki.end()] in SOYADLAR
                     and (not sol or sol[-1] in ";,:|/(\n\t") and (not sag or sag[0] in ";,|/)\n\t")
-                    and not _FIIL_EKI.search(sz) and len(sz) > 2):
+                    and not _FIIL_EKI.search(sz) and len(sz) > 2
+                    and ozgun.islower() == sonraki.group().islower()):  # aynı yazım düzeni
                 aday = True
         if not aday:
             i += 1
@@ -282,7 +285,8 @@ def _adlar(metin: str, s: str) -> list[Bulgu]:
             onceki, simdiki = sozcukler[j - 1], sozcukler[j]
             if metin[onceki.end():simdiki.start()] not in (" ", "  ", "-"):
                 break
-            karar = _uzar(s, simdiki, ozgun, tahmine_izin)
+            ad_onde = s[onceki.start():onceki.end()] in ADLAR - BELIRSIZ_ADLAR
+            karar = _uzar(s, simdiki, ozgun, tahmine_izin, ad_onde)
             if not karar:
                 break
             j += 1
@@ -308,12 +312,43 @@ def _adlar(metin: str, s: str) -> list[Bulgu]:
             bulgular = [x for x in bulgular if x.son <= bas]
         bulgular.append(Bulgu(bas, son, "AD", metin[bas:son], 6))
         i = j
+    bulgular = _sola_uzat(metin, s, bulgular)
+    for e in _KAYIT.finditer(metin):
+        soyad, ad = s[e.start(1):e.end(1)], s[e.start(2):e.end(2)]
+        if (soyad not in ILLER and soyad not in DURAKLAR and ad not in DURAKLAR and ad not in ILLER
+                and not any(x.bas <= e.start() < x.son or e.start() <= x.bas < e.end() for x in bulgular)):
+            bulgular.append(Bulgu(e.start(), e.end(), "AD", e.group(), 6))  # "KURT, Şehriban"
     for e in _KESMELI.finditer(metin):
         sz = s[e.start(1):e.end(1)]
         if (len(sz) >= 4 and sz not in _KESME_DEGIL and _soyad_olabilir(sz)
                 and not e.group(1).isupper() and not any(x.bas <= e.start() < x.son for x in bulgular)):
             bulgular.append(Bulgu(e.start(1), e.end(1), "AD", e.group(1), 6))  # "Kocatürk’ten"
     return sorted(bulgular, key=lambda x: x.bas)
+
+
+_KAYIT = re.compile(
+    r"(?<![^\W\d_])([A-ZÇĞİÖŞÜ]{2,}(?: [A-ZÇĞİÖŞÜ]{2,})?), ([A-ZÇĞİÖŞÜ][a-zçğıöşü]+(?: [A-ZÇĞİÖŞÜ][a-zçğıöşü]+)?)(?![^\W\d_])"
+)
+
+
+def _sola_uzat(metin: str, s: str, bulgular: list[Bulgu]) -> list[Bulgu]:
+    """Sözlükte olmayan ilk ad: bulunan adın hemen solundaki büyük harfli sözcük de addır ("Çağla Sezgin")."""
+    sonuc = []
+    for x in bulgular:
+        bas = x.bas
+        for _ in range(2):
+            e = re.search(r"(?<![^\W\d_])([A-ZÇĞİÖŞÜ][a-zçğıöşü]{2,}) $", metin[max(0, bas - 30):bas])
+            if not e:
+                break
+            sz = sade(e.group(1))
+            if sz in DURAKLAR or sz in ILLER or sz in _SOYAD_DEGIL or sz in _adres.CEKIRDEK or _FIIL_EKI.search(sz) and sz not in ADLAR:
+                break
+            onceki = metin[:bas - len(e.group())].rstrip(" ")
+            if not onceki or onceki[-1] in ".!?:\n":
+                break  # cümle başındaki büyük harf kanıt değildir
+            bas -= len(e.group())
+        sonuc.append(x if bas == x.bas else Bulgu(bas, x.son, "AD", metin[bas:x.son], x.oncelik))
+    return sonuc
 
 
 _SOYAD_VIRGUL = re.compile(r"(?<![^\W\d_])([^\W\d_a-zçğıöşü]{2,}), $")
@@ -331,9 +366,23 @@ _FIIL_EKI = re.compile(
 )
 
 
-def _uzar(s: str, e: re.Match, ilk_ozgun: str, tahmine_izin: bool = True) -> bool | str:
+_SOYAD_DEGIL = frozenset(
+    "bey hanim hanimefendi beyefendi mah mh cd cad sk sok no tel tc vkn iban abone musteri sayin ve ile"
+    " ltd sti as tic san a s".split())
+
+
+def _uzar(s: str, e: re.Match, ilk_ozgun: str, tahmine_izin: bool = True, ad_onde: bool = False) -> bool | str:
     sz = s[e.start():e.end()]
     ozgun = e.group()
+    if len(sz) > 4 and re.search(r"(?:si|su)$", sz) and sz not in SOYADLAR and sz not in ADLAR:
+        return False  # iyelik ekli ad öbeği: "Güneş Enerjisi", "Cumhuriyet Bayramı" değil, kurum/olay
+    # donuk-v4 yapısal kural: bilinen adın hemen ardındaki büyük harfli sözcük soyaddır; sıradan
+    # kelime ("Dere", "Ak", "Ön", "Aşık") olsa da. Sözlükte olmayan soyad açıkta kalmasın.
+    if (ad_onde and ozgun[:1].isupper() and sz not in _SOYAD_DEGIL and sz not in ILLER
+            and not (sz in DURAKLAR and sz not in SOYADLAR)
+            and not (_ADRES_CEKIRDEK.match(s, e.end() + 1) or _ADRES_CEKIRDEK.match(s, e.end()))
+            and not _adres.CEKIRDEK.issuperset({sz})):
+        return True
     if sz in DURAKLAR and sz not in SOYADLAR:
         return False
     # ardından adres anahtarı geliyorsa bu sözcük sokak/mahalle adıdır
@@ -450,9 +499,52 @@ def _aday_bulgular(metin: str) -> list[Bulgu]:
         elif 8 <= len(ham) <= 12:
             ekle(bas, son, "TESISAT", 5)  # bağlamsız uzun numara: kapalı tarafa düş
 
-    b.extend(_adresler(metin, s))
+    b.extend(_adres_birlesik(metin, s))
     b.extend(_adlar(metin, s))
     return b
+
+
+def _adres_birlesik(metin: str, s: str) -> list[Bulgu]:
+    """Eski anahtar-kümesi tanıyıcı ile yapısal ayrıştırıcının birleşimi (kapalı tarafa düş)."""
+    araliklar = [(x.bas, x.son) for x in _adresler(metin, s)] + _adres.adresler(metin, s, _geri_tara)
+    araliklar.sort()
+    birlesik: list[list[int]] = []
+    for bas, son in araliklar:
+        if birlesik and bas <= birlesik[-1][1]:
+            birlesik[-1][1] = max(birlesik[-1][1], son)
+        else:
+            birlesik.append([bas, son])
+    return [Bulgu(bas, son, "ADRES", metin[bas:son], 4) for bas, son in birlesik]
+
+
+_SAYISAL = {"TCKN", "VKN", "IBAN", "TEL", "TESISAT", "SOZLESME", "SAYAC", "KART", "PLAKA"}
+_ONEK = re.compile(r"(?<![^\W_])([A-ZÇĞİÖŞÜ]{2,4})[ -]$")
+
+
+def _zincirle(metin: str, secilen: list[Bulgu]) -> list[Bulgu]:
+    """Biçimden bağımsız rakam zinciri katmanı: tanınmamış ya da yarım tanınmış ≥7 rakamlı zinciri
+    maskele (kapalı tarafa düş). Zararsız bağlamlı ("fatura no …") zincir açık kalır."""
+    s = sade(metin)
+    for z in _rakam_k.zincirler(metin):
+        ortak = [k for k in secilen if not (k.son <= z.bas or k.bas >= z.son)]
+        if any(k.bas <= z.bas and z.son <= k.son for k in ortak):
+            continue  # zaten tamamen maskeli
+        if any(k.tur not in _SAYISAL for k in ortak):
+            continue  # ad/adres/e-posta ile çakışıyor: dokunma
+        baglam = _baglam_turu(s, z.bas, z.son)
+        if baglam == "YOK" and not ortak:
+            continue
+        bas = min([z.bas] + [k.bas for k in ortak])
+        son = max([z.son] + [k.son for k in ortak])
+        tur = ortak[0].tur if ortak else _rakam_k.zincir_turu(z.rakamlar, baglam)
+        onek = _ONEK.search(metin[max(0, bas - 6):bas])
+        if onek and sade(onek.group(1)) not in _ONEK_DEGIL and not z.sozlu:
+            bas -= len(onek.group())  # "BYL-47861723": üretici önekli seri no
+            if not ortak and baglam is None:
+                tur = "SAYAC"
+        secilen = [k for k in secilen if k not in ortak and (k.son <= bas or k.bas >= son)]
+        secilen.append(Bulgu(bas, son, tur, metin[bas:son], 3))
+    return secilen
 
 
 def tani(metin: str) -> list[Bulgu]:
@@ -464,4 +556,5 @@ def tani(metin: str) -> list[Bulgu]:
             continue
         if all(a.son <= k.bas or a.bas >= k.son for k in secilen):
             secilen.append(a)
+    secilen = _zincirle(metin, secilen)
     return sorted(secilen, key=lambda x: x.bas)
