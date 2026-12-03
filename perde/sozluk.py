@@ -38,6 +38,12 @@ sude şevval zümra ayşegül ayşenur fatmanur elifnur zeynepnur gülşah hatun
 deniz umut barış savaş özgür güneş toprak yağmur ekin evren ülkü ilkay olcay songül aydın
 abdulkadir abdülkadir abdurrahman abdulkerim abdülkerim abdulaziz abdulhamit abdulsamet
 abdulbaki abdullatif muhittin şehmus rojda berfin azad welat dilan zilan hevin rojin mazlum
+mahsum şirvan şivan siraç nevzat hamit hamdi cuma fırat dicle rojhat reber berzan heval ciwan diyar
+bawer hejar agit şiyar kawa serhado rizgar dılşad mirza hüseyni seyithan abdulselam abdulmecit
+abdulvahap abdulgani abdurrezzak ahmed mohammed mohamed muhammad omar umar yousef yusuf khaled
+halid hamid hassan hussein karim mahmoud mustafa nabil rami samir tarek walid ziad
+emirhan eymen miraç kerem yusuf alparslan aybars ayberk berkant çağan doruk efe erkut eray
+ilkay kaan kutlu mirza ozan selçuk sercan taylan tuğrul utku volkan yusuf yunus emre
 şiyar diyar memduh sıddık seyithan bedirhan mehmetali ferzende hasip nezir şeyhmus medeni
 süleyman selman sabahattin sebahattin şemsettin şerafettin zeynel zülküf zülfü nevzat
 necdet nejat nusret orhun osmancan ozan özgün polat rahmi raşit refik reşat reşit ruhi
@@ -62,6 +68,10 @@ nilay nilgün nimet nuriye nurhan nursel olcay oya özden pakize peri raziye rem
 sabiha sakine sebahat seher selda selvi sevcan sevtap seval sıdıka suna suzan şadiye
 şahika şaziye şengül şerife şermin tenzile tülin ülker ümran vahide yadigar yonca
 zahide zekiye zeynep ziynet züleyha zümrüt berivan gülistan rojbin evin newroz zozan
+nurgül nurgul delal jiyan rojen ronahi dilşa beritan zelal nupelda bese xezal ruken hêvî hevi
+layla leila fatima fatma aisha aişe amina mariam maryam nour noor salma yasmin zainab zeynep
+asel asya azra defne elif eslem hiranur zehra nisanur ecrin almina belinay ebrar meryem
+gülbahar gülnaz gülhan nurşen serpil songül şükriye ümmügülsüm zeliha hatun naciye
 """)
 
 # Aynı zamanda sıradan kelime olan adlar: tek başına geçerse ad sayılmaz.
@@ -75,6 +85,7 @@ seher selvi fidan gonca hediye menekşe yonca zümrüt evin newroz dudu elvan ad
 safa sefer polat tunç ozan timur nergis nadir mahir
 duru ada asya aras çınar poyraz rüzgar atlas alp ömür ayaz kuzey güney doruk tuna ege
 nehir masal ilke ezel nil su ırmak irmak simge sıla
+fırat dicle cuma
 """)
 
 SOYADLAR = _k("""
@@ -94,6 +105,7 @@ metin oğuz okur öner özyurt sağlam selvi sevim soysal şanlı tatlı topçu 
 zorlu akar altın altınok bağcı baran başar bayrak biçer boz bozan çağlar çevik dede deniz
 doğru ekici emre gezer gündoğdu gürbüz ilhan kahraman karaman kart kılınç kocabay memiş
 mercan nazlı odabaşı özel özen sevinç şener tok tosun uğur ulutaş vural yalçınkaya yaşar
+dicle öz ekinci aras baran tekin şahin karaca kocatürk aksoy koç tunç yazıcı ay
 """)
 
 SOYAD_EKLERI = ("oglu", "gil", "soy", "turk", "kaya", "demir", "tas", "dag", "kan", "er", "han")

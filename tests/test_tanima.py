@@ -150,3 +150,93 @@ def test_genel_sokak_kelimesi_adres_degil():
 
 def test_listede_tek_basina_ad_soyad():
     assert ("AD", "selvi aydın") in bul("kayıt güncellendi. selvi aydın; 10000000146")
+
+
+# --------------------------------------------------------------------------- donuk-v3 (kör set 2 açıldıktan sonra; set 2 artık kör değil)
+# Örnek cümleler set 2'den kopyalanmadı; aynı hata sınıfını yeni değerlerle sınar.
+
+@pytest.mark.parametrize("metin, deger", [
+    # zararsız bağlam kelimesi numaraya bitişik değilse numara yine maskelenir (kapalı taraf)
+    ("Ahmet Bey'e ait kayıtlı 7302158846 için mühür kontrolü", "7302158846"),
+    ("şikâyeti okuduk, 5208813377'nin borcu yokmuş", "5208813377"),
+    ("müracaat alındı; dün 61022458 numaralı kullanım yerinde kesinti", "61022458"),
+    ("Talebiniz için 2918374650 abonesinin geçmişine baktık", "2918374650"),
+    ("düzenlenen tutanakta 772049183356 numaralı kullanım yeri", "772049183356"),
+    ("başvuru sahibinin ve 4810273395 numarasının eşleştiği görüldü", "4810273395"),
+    ("dosyada 38210457762 beyanı var", "38210457762"),
+])
+def test_uzak_zararsiz_baglam_numarayi_acmaz(metin, deger):
+    assert any(m == deger for _, m in bul(metin))
+
+
+@pytest.mark.parametrize("metin, deger", [
+    ("başvuru no 2026113390 ile kaydedildi", "2026113390"),
+    ("müracaatı 2026107741 için dönüş yapılacak", "2026107741"),
+    ("2026120075 numaralı faturayı itiraz ediyor", "2026120075"),
+    ("Ece Tan adına gelen 2026130458 numaralı dilekçede", "2026130458"),
+    ("iş emri 2026127763, 09:40", "2026127763"),
+])
+def test_bitisik_zararsiz_baglam_maskelenmez(metin, deger):
+    assert all(deger not in m for _, m in bul(metin))
+
+
+@pytest.mark.parametrize("metin, beklenen", [
+    ("adına kayıtlı KHR-61028457 sayaç değişecek", ("SAYAC", "KHR-61028457")),
+    ("noktadaki BYL 40917263 seri etiketi okunuyor", ("SAYAC", "BYL 40917263")),
+    ("sayaç TRK 55120873 ekranı sönük", ("SAYAC", "TRK 55120873")),
+    ("kontrol edilen ZPA-30918275 mühürlü", ("SAYAC", "ZPA-30918275")),
+])
+def test_harf_onekli_sayac(metin, beklenen):
+    assert beklenen in bul(metin)
+
+
+@pytest.mark.parametrize("metin, deger", [
+    ("KORKMAZ, Ayşe Gül telefonla ulaştı", "KORKMAZ, Ayşe Gül"),
+    ("Kayıt sahibi: YAVUZ, Hatice", "YAVUZ, Hatice"),
+    ("Erdem Uslu ve Fırat Karaca birlikte geldi", "Fırat Karaca"),
+    ("Kocatürk’ten gelen bildirim", "Kocatürk"),
+    ("Yazıcı'lara ait dükkân", "Yazıcı"),
+    ("Mustafa Kemal Ay'ın kaydı", "Mustafa Kemal Ay"),
+    ("Ali Rıza Öz geldi", "Ali Rıza Öz"),
+    ("şirvan ekinci yazmış, elektrik yok", "şirvan ekinci"),
+])
+def test_ad_varyantlari(metin, deger):
+    assert any(deger in m for t, m in bul(metin) if t == "AD")
+
+
+@pytest.mark.parametrize("metin", [
+    "Fırat Elektrik bölge müdürlüğü",
+    "Fırat nehri taştı",
+    "Kaya düştü, yol kapandı",
+])
+def test_ad_yanlis_alarm_yok(metin):
+    assert not [m for t, m in bul(metin) if t == "AD"]
+
+
+@pytest.mark.parametrize("metin, deger", [
+    ("adres Kavaklı Mahallesi Ihlamur Sokak 12, Osmangazi/Bursa olarak", "Kavaklı Mahallesi Ihlamur Sokak 12, Osmangazi/Bursa"),
+    ("Yeni Mah. Gazi Cd. 41/3, Merkez/Sivas için", "Yeni Mah. Gazi Cd. 41/3, Merkez/Sivas"),
+    ("Sivas Merkez Kızılırmak Mh. 214 Sk. 7/B önünde", "Sivas Merkez Kızılırmak Mh. 214 Sk. 7/B"),
+    ("Akçay Mah. 4. Çıkmaz No 3, Edremit", "Akçay Mah. 4. Çıkmaz No 3"),  # ilçe listesi yok: dürüst sınır
+    ("Organize Sanayi Sitesi 3. Blok No:22, Kayseri", "Organize Sanayi Sitesi 3. Blok No:22, Kayseri"),
+    ("Lale Sitesi D Blok 12 girişinde", "Lale Sitesi D Blok 12"),
+])
+def test_adres_kuyrugu(metin, deger):
+    assert any(deger in m for t, m in bul(metin) if t == "ADRES")
+
+
+@pytest.mark.parametrize("metin, deger", [
+    ("irtibat (0322) 457-18-09 numarası", "(0322) 457-18-09"),
+    ("santral (0216) 331 04 77 dahili 312 üzerinden", "(0216) 331 04 77 dahili 312"),
+])
+def test_telefon_parantez_ve_dahili(metin, deger):
+    assert ("TEL", deger) in bul(metin)
+
+
+@pytest.mark.parametrize("metin, deger", [
+    # set 1'deki TCKN'ler sağlaması geçersiz yapılınca çıktı (03.12): gruplu 11 hane yalnız sağlamayla yakalanıyordu
+    ("liste: nehir aksoy; 7314 205 6618; kesinti", "7314 205 6618"),
+    ("2604 81 177 39 numarasıyla kayıtlı kişi", "2604 81 177 39"),
+])
+def test_saglamasi_bozuk_gruplu_onbir_hane(metin, deger):
+    assert any(m == deger for _, m in bul(metin))

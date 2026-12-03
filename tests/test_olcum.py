@@ -57,3 +57,24 @@ def test_gelistirme_setinde_gerileme_yok():
     s = olc(kayitlar, {k["id"]: [(b.bas, b.son, b.tur) for b in tani(k["duz"])] for k in kayitlar})
     assert s["sizinti_orani"] <= 0.02
     assert s["yanlis_alarm"] <= 1
+
+
+def test_deger_sizintisi_etiket_gurultusunu_saymaz():
+    from perde.olcum import deger_sizdi
+    d = "0216 331 04 77 dahili 12"
+    acik = [i >= 14 for i in range(len(d))]  # yalnız "dahili 12" açık
+    assert deger_sizdi(d, acik, "TEL")  # dahili no rakamı açık: sızdı
+    d2 = "No: 4001234567"
+    assert not deger_sizdi(d2, [i < 4 for i in range(len(d2))], "TESISAT")  # yalnız "No: " açık
+    d3 = "Kaya'dan"
+    assert not deger_sizdi(d3, [i >= 4 for i in range(len(d3))], "AD")  # yalnız ek açık
+    d4 = "Ali Kaya"
+    assert deger_sizdi(d4, [i >= 4 for i in range(len(d4))], "AD")  # soyad açık
+    assert not deger_sizdi(d4, [i == 4 for i in range(len(d4))], "AD")  # tek harf açık
+
+
+def test_olc_deger_sizintisi_alani():
+    k = _kayit("tel <TEL>0532 123 45 67</TEL>")
+    duz = k[0]["duz"]
+    s = olc(k, {"x": [(duz.index("0532"), len(duz) - 2, "TEL")]})
+    assert s["deger_sizintisi"] == 1.0 and s["turler"]["TEL"]["deger_sizan"] == 1

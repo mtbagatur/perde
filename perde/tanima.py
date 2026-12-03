@@ -43,9 +43,10 @@ _IBAN = re.compile(r"(?<![A-Za-z0-9])TR(?:[ ]?\d){20,30}(?!\d)", re.I)  # doğru
 _KART = re.compile(r"(?<!\d)\d{4}([ -]?)\d{4}\1\d{4}\1\d{4}(?!\d)")
 _TEL_ON = r"(?:\+\s?90|0090|90|0)"
 _TEL = re.compile(
-    rf"(?<![\d+])(?:{_TEL_ON}[ -]?\(?[2-58]\d{{2}}\)?|\(?5\d{{2}}\)?)"
+    rf"(?<![\d+(])(?:\(?{_TEL_ON}[ -]?\(?[2-58]\d{{2}}\)?|\(?5\d{{2}}\)?)"
     r"[ -]?\d{3}[ -]?\d{2}[ -]?\d{2}(?!\d)"
 )
+_DAHILI = re.compile(r"\s*(?:dahili|dah\.|ext\.?)\s*:?\s*\d{1,5}\b")
 _TARIH = re.compile(
     r"(?<!\d)(?:\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\d{4}[./-]\d{1,2}[./-]\d{1,2}|\d{1,2}[:.]\d{2}(?::\d{2})?)(?!\d)"
 )
@@ -67,12 +68,13 @@ _GRUPLU = re.compile(r"\d{2,5}(?:[ -]\d{2,5}){1,4}")
 _ANAHTAR = [
     ("SOZLESME", r"sozlesme\s*hesa\w*|sozlesme|\bsh\s*no|hesap\s*no\w*|hesap\s*numara\w*"),
     ("SAYAC", r"sayac\w*|seri\s*no\w*|seri\s*numara\w*"),
-    ("TESISAT", r"tesisat\w*|abone\s*no\w*|abone\s*numara\w*|abonelik\s*no\w*|tekil\s*kod\w*"),
+    ("TESISAT", r"tesisat\w*|abone\s*no\w*|abone\s*numara\w*|abonelik\s*no\w*|tekil\s*kod\w*"
+                r"|kullanim\s*yer\w*|tuketim\s*nokta\w*"),
     ("TCKN", r"\bt\.?\s?c\.?\s*(?:kimlik)?\s*(?:no|numara)\w*|tckn|kimlik\s*no\w*"),
     ("VKN", r"vkn|vergi\s*(?:kimlik\s*)?(?:no|numara)\w*"),
     ("TEL", r"telefon\w*|\btel\b|\bcep\b|gsm|numaradan|numarali\s+hat"),
     ("YOK", r"basvuru\w*|cagri\w*|kayit\w*|takip\w*|referans\w*|talep\w*|sikayet\w*|dosya\w*"
-            r"|protokol\w*|tutanak\w*|fatura\s*no\w*|fatura\s*numara\w*|is\s*emri\w*|ariza\w*"
+            r"|protokol\w*|tutanak\w*|fatura\w*|muracaat\w*|dilekce\w*|is\s*emri\w*|ariza\w*"
             r"|ihbar\w*|bildirim\w*|siparis\w*|islem\w*|dekont\w*|makbuz\w*|evrak\w*|karar\w*"
             r"|trafo\w*|fider\w*|direk\w*|hat\s*no\w*|madde\w*|sayili|personel\w*|sicil\w*|\bid\b"),
 ]
@@ -81,6 +83,7 @@ _SONRA = re.compile(
     r"\s*(?P<bag>no'?lu|numarali|seri\s*no'?lu|kodlu)?\s*(?P<k>" + "|".join(p for _, p in _ANAHTAR) + ")"
 )
 _NOLU = re.compile(r"\s*(?:no'?lu|numarali)\b")
+_ONEK_DEGIL = {"tr", "tl", "no", "tc", "dm", "kw", "kv", "kwh", "mwh", "iban", "vkn", "tckn", "tel", "gsm", "ref", "id", "sn", "nolu"}
 _BIRIM = re.compile(r"\s*(?:kwh|kw\b|mwh|tl\b|₺|lira|kurus|volt|amper|kva|gun\b|ay\b|yil\b|adet|metre|%)")
 
 
@@ -89,7 +92,12 @@ def _anahtar_turu(eslesme: re.Match) -> str:
 
 
 def _baglam_turu(s: str, bas: int, son: int) -> str | None:
-    """Numaranın türünü en yakın anahtar kelimeden çıkar: önce soldaki, yoksa sağdaki."""
+    """Numaranın türünü en yakın anahtar kelimeden çıkar: önce bağlaçlı sağ bağlam, sonra sol.
+
+    Zararsız ("YOK") kelime yalnız numaraya bitişikse ("başvuru no 2026…", "müracaatı 2026…") ya da
+    bağlaçla sağda ise ("… numaralı fatura") geçerlidir; uzaktaki ya da bulunma ekli zararsız kelime
+    ("kayıtlı …", "dosyada …"; -lı ve bulunma ekli) numarayı açmaz (kapalı tarafa düş).
+    """
     sag = _SONRA.match(s, son)
     sag_tur = None
     if sag:
@@ -98,16 +106,20 @@ def _baglam_turu(s: str, bas: int, son: int) -> str | None:
     if sag_tur and sag.group("bag"):
         return sag_tur  # "4001234567 nolu tesisat": bağlaçlı sağ bağlam en güçlüsü
     pencere = s[max(0, bas - 45):bas]
-    son_eslesme = None
-    for e in _ANAHTAR_RE.finditer(pencere):
-        son_eslesme = e
-    if son_eslesme is not None:
-        ara = pencere[son_eslesme.end():]
+    for e in reversed(list(_ANAHTAR_RE.finditer(pencere))):
+        ara = pencere[e.end():]
         ara = re.sub(r"^\s*(?:no|nu|num|nosu|kodu|numara\w*)\b\.?", "", ara)  # "Tesisat no. 400…"
         # arada başka bir numara ya da cümle sonu varsa bağ kopar
-        if not re.search(r"\d{4,}|\w[^\w]*[.!?;](?:\s|$)", ara):
-            return _anahtar_turu(son_eslesme)
-    return sag_tur
+        if re.search(r"\d{4,}|\w[^\w]*[.!?;](?:\s|$)", ara):
+            break
+        tur = _anahtar_turu(e)
+        if tur == "YOK":
+            kelime = re.match(r"\w*", pencere[e.start():]).group()
+            if re.fullmatch(r"[\s:#.,-]*", ara) and not re.search(r"(?:da|de|ta|te|dan|den|tan|ten|li|lu)$", kelime):
+                return "YOK"
+            continue
+        return tur
+    return None if sag_tur == "YOK" else sag_tur
 
 
 def _rakam(s: str) -> str:
@@ -118,11 +130,15 @@ def _rakam(s: str) -> str:
 
 _ADRES_CEKIRDEK = re.compile(
     r"\b(?:mahallesi|mahalle|mah|mh|caddesi|cadde|cad|cd|sokagi|sokak|sok|sk|bulvari|bulvar|blv"
-    r"|koyu|kooperatifi|sitesi|apartmani|apt|ap|yolu|meydani|kume\s*evleri|toki|osb|sanayi\s*sitesi)\b\.?"
+    r"|koyu|kooperatifi|sitesi|apartmani|apt|ap|yolu|meydani|kume\s*evleri|toki|osb|sanayi\s*sitesi|cikmaz\w*)\b\.?"
 )
 _ADRES_EK = re.compile(
     r"\b(?:no|numara|kapi\s*no|bina\s*no|daire|d|kat|k|blok|bl|ic\s*kapi)\s*[:.]?\s*\d+[a-z]?(?:\s*/\s*\d+[a-z]?)?\b"
-    r"|\b[a-z]\d?\s*blok\b|\b\d{5}\b"
+    r"|\b[a-z]\d?\s*blok\b|\b\d{1,3}\.?\s*blok\b|\b\d{5}\b"
+)
+# çekirdek/ek parçadan hemen sonra gelen çıplak kapı no: "Sokak 12", "Cd. 41/3", "Sk. 7/B", "D Blok 12"
+_KAPI = re.compile(
+    r" ?\d{1,4}(?:\s?/\s?(?:\d{1,3}[a-z]?|[a-z])|[a-z])?(?![\w/])"
 )
 _SOZCUK = re.compile(r"[^\W_]+(?:'[^\W\d_]+)?\.?")
 
@@ -137,6 +153,10 @@ def _adresler(metin: str, s: str) -> list[Bulgu]:
         return []
     for e in _ADRES_EK.finditer(s):
         parcalar.append((e.start(), e.end(), False))
+    for _, son, _ in list(parcalar):
+        k = _KAPI.match(s, son)
+        if k and not _BIRIM.match(s, k.end()):
+            parcalar.append((son, k.end(), False))
     parcalar.sort()
 
     kumeler: list[list] = []
@@ -281,9 +301,28 @@ def _adlar(metin: str, s: str) -> list[Bulgu]:
             continue
         if unvan:
             son = unvan.end()  # "Elif Hanım" bütün olarak maskelenir
-        bulgular.append(Bulgu(e.start(), son, "AD", metin[e.start():son], 6))
+        bas = e.start()
+        soyad_once = _SOYAD_VIRGUL.search(metin, 0, bas)
+        if soyad_once and _soyad_olabilir(s[soyad_once.start(1):soyad_once.end(1)]):
+            bas = soyad_once.start(1)  # "KORKMAZ, Ayşe Gül": büyük harfli soyad + virgül + ad
+            bulgular = [x for x in bulgular if x.son <= bas]
+        bulgular.append(Bulgu(bas, son, "AD", metin[bas:son], 6))
         i = j
-    return bulgular
+    for e in _KESMELI.finditer(metin):
+        sz = s[e.start(1):e.end(1)]
+        if (len(sz) >= 4 and sz not in _KESME_DEGIL and _soyad_olabilir(sz)
+                and not e.group(1).isupper() and not any(x.bas <= e.start() < x.son for x in bulgular)):
+            bulgular.append(Bulgu(e.start(1), e.end(1), "AD", e.group(1), 6))  # "Kocatürk’ten"
+    return sorted(bulgular, key=lambda x: x.bas)
+
+
+_SOYAD_VIRGUL = re.compile(r"(?<![^\W\d_])([^\W\d_a-zçğıöşü]{2,}), $")
+_KESMELI = re.compile(r"(?<![^\W\d_])([A-ZÇĞİÖŞÜ][a-zçğıöşü]+)['’][a-zçğıöşü]+")
+_KESME_DEGIL = {"turk", "turkiye", "avrupa", "allah", "google", "microsoft", "whatsapp", "instagram"}
+
+
+def _soyad_olabilir(sz: str) -> bool:
+    return sz in SOYADLAR or (sz not in DURAKLAR and sz not in ILLER)
 
 
 _FIIL_EKI = re.compile(
@@ -354,7 +393,8 @@ def _aday_bulgular(metin: str) -> list[Bulgu]:
             continue
         if not (on_ekli or ayracli) and baglam != "TEL" and d.vkn_gecerli(ham):
             continue  # bitişik 10 hane, 5 ile başlıyor ve VKN hanesi tutuyor: aşağıda VKN olur
-        ekle(e.start(), e.end(), "TEL", 2)
+        dah = _DAHILI.match(s, e.end())
+        ekle(e.start(), dah.end() if dah else e.end(), "TEL", 2)
 
     for e in _ON.finditer(metin):
         ham = _rakam(e.group())
@@ -392,9 +432,15 @@ def _aday_bulgular(metin: str) -> list[Bulgu]:
         baglam = _baglam_turu(s, bas, son)
         if baglam == "YOK" or _BIRIM.match(s, son):
             continue
+        onek = re.search(r"(?<![^\W_])([A-Z]{2,4})[ -]$", metin[max(0, bas - 6):bas]) if not harfli else None
+        if onek and (sade(onek.group(1)) in _ONEK_DEGIL or baglam not in (None, "SAYAC")):
+            onek = None
         if baglam in ("TESISAT", "SOZLESME", "SAYAC"):
-            onek = re.search(r"(?<![^\W_])[A-Z]{1,4}[ -]$", metin[max(0, bas - 6):bas]) if baglam == "SAYAC" else None
             ekle(bas - len(onek.group()) if onek else bas, son, baglam, 2)
+        elif onek and not gruplu and len(ham) >= 6:
+            ekle(bas - len(onek.group()), son, "SAYAC", 4)  # "BYL 40917263": harf önekli seri no
+        elif gruplu and baglam is None and len(ham) == 11 and ham[0] != "0":
+            ekle(bas, son, "TCKN", 5)  # sağlaması tutmayan gruplu 11 hane: yazım hatalı TCKN olabilir
         elif gruplu or baglam in ("TEL", "TCKN", "VKN"):
             continue  # gruplu numara yalnız bağlamla alınır; diğer türler yukarıda işlendi
         elif harfli:
