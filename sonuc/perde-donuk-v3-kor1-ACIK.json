@@ -1,0 +1,147 @@
+{
+ "metin_sayisi": 120,
+ "varlik_sayisi": 480,
+ "tam_yakalama": 480,
+ "sizinti_orani": 0.0,
+ "deger_sizintisi": 0.0,
+ "karakter_sizintisi": 0.0,
+ "fazla_maske_orani": 0.0,
+ "tahmin_sayisi": 480,
+ "yanlis_alarm": 0,
+ "yanlis_alarm_orani": 0.0,
+ "turler": {
+  "AD": {
+   "toplam": 40,
+   "tam": 40,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 40,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 40,
+   "yanlis_alarm": 0
+  },
+  "TCKN": {
+   "toplam": 40,
+   "tam": 40,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 20,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 20,
+   "yanlis_alarm": 0
+  },
+  "VKN": {
+   "toplam": 40,
+   "tam": 40,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 16,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 22,
+   "yanlis_alarm": 0
+  },
+  "IBAN": {
+   "toplam": 40,
+   "tam": 40,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 40,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 40,
+   "yanlis_alarm": 0
+  },
+  "TEL": {
+   "toplam": 40,
+   "tam": 40,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 40,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 48,
+   "yanlis_alarm": 0
+  },
+  "EPOSTA": {
+   "toplam": 40,
+   "tam": 40,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 40,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 40,
+   "yanlis_alarm": 0
+  },
+  "ADRES": {
+   "toplam": 40,
+   "tam": 40,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 40,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 40,
+   "yanlis_alarm": 0
+  },
+  "TESISAT": {
+   "toplam": 40,
+   "tam": 40,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 36,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 130,
+   "yanlis_alarm": 0
+  },
+  "SOZLESME": {
+   "toplam": 40,
+   "tam": 40,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 0,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 0,
+   "yanlis_alarm": 0
+  },
+  "SAYAC": {
+   "toplam": 40,
+   "tam": 40,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 20,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 20,
+   "yanlis_alarm": 0
+  },
+  "PLAKA": {
+   "toplam": 40,
+   "tam": 40,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 40,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 40,
+   "yanlis_alarm": 0
+  },
+  "KART": {
+   "toplam": 40,
+   "tam": 40,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 40,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 40,
+   "yanlis_alarm": 0
+  }
+ },
+ "kacanlar": []
+}

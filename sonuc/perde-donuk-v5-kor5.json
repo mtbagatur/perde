@@ -1,0 +1,358 @@
+{
+ "metin_sayisi": 200,
+ "varlik_sayisi": 767,
+ "tam_yakalama": 737,
+ "sizinti_orani": 0.03911342894393742,
+ "deger_sizintisi": 0.03259452411994785,
+ "karakter_sizintisi": 0.027541603081171425,
+ "fazla_maske_orani": 0.021975943717376503,
+ "tahmin_sayisi": 796,
+ "yanlis_alarm": 36,
+ "yanlis_alarm_orani": 0.04522613065326633,
+ "turler": {
+  "AD": {
+   "toplam": 242,
+   "tam": 232,
+   "kismi": 6,
+   "kacan": 4,
+   "tur_dogru": 232,
+   "deger_sizan": 9,
+   "yakalama": 0.9586776859504132,
+   "tahmin": 255,
+   "yanlis_alarm": 16
+  },
+  "TCKN": {
+   "toplam": 36,
+   "tam": 36,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 30,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 31,
+   "yanlis_alarm": 0
+  },
+  "VKN": {
+   "toplam": 37,
+   "tam": 37,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 36,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 36,
+   "yanlis_alarm": 0
+  },
+  "IBAN": {
+   "toplam": 36,
+   "tam": 34,
+   "kismi": 2,
+   "kacan": 0,
+   "tur_dogru": 34,
+   "deger_sizan": 0,
+   "yakalama": 0.9444444444444444,
+   "tahmin": 34,
+   "yanlis_alarm": 0
+  },
+  "TEL": {
+   "toplam": 78,
+   "tam": 76,
+   "kismi": 2,
+   "kacan": 0,
+   "tur_dogru": 73,
+   "deger_sizan": 0,
+   "yakalama": 0.9743589743589743,
+   "tahmin": 77,
+   "yanlis_alarm": 0
+  },
+  "EPOSTA": {
+   "toplam": 36,
+   "tam": 36,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 36,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 36,
+   "yanlis_alarm": 0
+  },
+  "ADRES": {
+   "toplam": 74,
+   "tam": 64,
+   "kismi": 9,
+   "kacan": 1,
+   "tur_dogru": 64,
+   "deger_sizan": 10,
+   "yakalama": 0.8648648648648649,
+   "tahmin": 76,
+   "yanlis_alarm": 2
+  },
+  "TESISAT": {
+   "toplam": 57,
+   "tam": 57,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 56,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 118,
+   "yanlis_alarm": 12
+  },
+  "SOZLESME": {
+   "toplam": 53,
+   "tam": 49,
+   "kismi": 2,
+   "kacan": 2,
+   "tur_dogru": 18,
+   "deger_sizan": 4,
+   "yakalama": 0.9245283018867925,
+   "tahmin": 19,
+   "yanlis_alarm": 0
+  },
+  "SAYAC": {
+   "toplam": 42,
+   "tam": 42,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 32,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 37,
+   "yanlis_alarm": 4
+  },
+  "PLAKA": {
+   "toplam": 36,
+   "tam": 34,
+   "kismi": 0,
+   "kacan": 2,
+   "tur_dogru": 34,
+   "deger_sizan": 2,
+   "yakalama": 0.9444444444444444,
+   "tahmin": 34,
+   "yanlis_alarm": 0
+  },
+  "KART": {
+   "toplam": 40,
+   "tam": 40,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 40,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 43,
+   "yanlis_alarm": 2
+  }
+ },
+ "kacanlar": [
+  {
+   "id": "K5-026",
+   "tur": "AD",
+   "durum": "kismi",
+   "deger": "Tevfik Karasu",
+   "acikta": "██████ Karasu"
+  },
+  {
+   "id": "K5-033",
+   "tur": "SOZLESME",
+   "durum": "kismi",
+   "deger": "3726/6517215003",
+   "acikta": "3726/██████████"
+  },
+  {
+   "id": "K5-035",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Tepecik Köyü Camii Yanı Karacabey Bursa",
+   "acikta": "████████████ Camii Yanı Karacabey Bursa"
+  },
+  {
+   "id": "K5-039",
+   "tur": "ADRES",
+   "durum": "kacan",
+   "deger": "Yenimahalle Bağlar Diyarbakır",
+   "acikta": "Yenimahalle Bağlar Diyarbakır"
+  },
+  {
+   "id": "K5-052",
+   "tur": "AD",
+   "durum": "kismi",
+   "deger": "M. Selim Koçak",
+   "acikta": "M. ███████████"
+  },
+  {
+   "id": "K5-055",
+   "tur": "PLAKA",
+   "durum": "kacan",
+   "deger": "06  PZ 772",
+   "acikta": "06  PZ 772"
+  },
+  {
+   "id": "K5-060",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Uludağ Üniversitesi Görükle Kampüsü Nilüfer Bursa",
+   "acikta": "Uludağ Üniversitesi █████████████████████████████"
+  },
+  {
+   "id": "K5-068",
+   "tur": "SOZLESME",
+   "durum": "kacan",
+   "deger": "48029799",
+   "acikta": "48029799"
+  },
+  {
+   "id": "K5-080",
+   "tur": "AD",
+   "durum": "kismi",
+   "deger": "Tahsin Maraş",
+   "acikta": "██████ Maraş"
+  },
+  {
+   "id": "K5-081",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Davutkadı Mah. Gül Sk. 14 Yıldırım",
+   "acikta": "█████████████████████████ Yıldırım"
+  },
+  {
+   "id": "K5-093",
+   "tur": "SOZLESME",
+   "durum": "kacan",
+   "deger": "658325229654",
+   "acikta": "658325229654"
+  },
+  {
+   "id": "K5-093",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Yeni Mahalle 5. Sokak Mavi Site A2 Blok No:3 Gemlik/Bursa",
+   "acikta": "█████████████████████ Mavi Site A2 Blok No:3 ████████████"
+  },
+  {
+   "id": "K5-102",
+   "tur": "AD",
+   "durum": "kismi",
+   "deger": "sevda tunalı",
+   "acikta": "█████ tunalı"
+  },
+  {
+   "id": "K5-105",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "çınarlı köyü kuzey mahallesi ikinci sokak numara on dört kat üç daire altı sarıyer istanbul",
+   "acikta": "████████████████████████████████████████████████ on dört kat üç daire altı sarıyer istanbul"
+  },
+  {
+   "id": "K5-106",
+   "tur": "TEL",
+   "durum": "kismi",
+   "deger": "artı doksan iki yüz yirmi dört sekiz yüz kırk sekiz yetmiş üç yirmi beş",
+   "acikta": "artı ██████████████████████████████████████████████████████████████████"
+  },
+  {
+   "id": "K5-107",
+   "tur": "IBAN",
+   "durum": "kismi",
+   "deger": "tr doksan altı sıfır sekiz otuz üç yedi sıfır iki altı kırk üç sıfır beş yirmi dokuz seksen sekiz on dokuz yedi sekiz sıfır sekiz",
+   "acikta": "tr ██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████"
+  },
+  {
+   "id": "K5-112",
+   "tur": "TEL",
+   "durum": "kismi",
+   "deger": "artı doksan beş dört sekiz iki yüz elli beş sıfır sekiz on dört",
+   "acikta": "artı ██████████████████████████████████████████████████████████"
+  },
+  {
+   "id": "K5-113",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "yeşilova mahallesi atatürk caddesi ceylan apartmanı numara yirmi iki daire yedi osmangazi bursa",
+   "acikta": "██████████████████████████████████████████████████████████ yirmi iki daire yedi osmangazi bursa"
+  },
+  {
+   "id": "K5-114",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "gönül tuzcu",
+   "acikta": "gönül tuzcu"
+  },
+  {
+   "id": "K5-147",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Gazi Osmanpaşa Mh. Sultanahmet Cd. Hanımeli Çarşısı 14. Dükkan Fatih İstanbul 34134",
+   "acikta": "██████████████████████████████████████████████████████. Dükkan █████ İstanbul 34134"
+  },
+  {
+   "id": "K5-153",
+   "tur": "SOZLESME",
+   "durum": "kismi",
+   "deger": "6886/727588617",
+   "acikta": "6886/█████████"
+  },
+  {
+   "id": "K5-153",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "Çağrı Uysal",
+   "acikta": "Çağrı Uysal"
+  },
+  {
+   "id": "K5-156",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Üniversite Kampüsü Mühendislik Fakültesi Yanı Teknokent B Blok Mamak Ankara",
+   "acikta": "██████████████████ Mühendislik Fakültesi Yanı Teknokent B Blok Mamak Ankara"
+  },
+  {
+   "id": "K5-169",
+   "tur": "AD",
+   "durum": "kismi",
+   "deger": "FİKRİYE SU",
+   "acikta": "███████ SU"
+  },
+  {
+   "id": "K5-188",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Kuzeyova Bölge Müdürlüğü, 3. Kat Evrak Servisi, Fevzi Çakmak Cd. No:80 Nilüfer Bursa 16110",
+   "acikta": "Kuzeyova Bölge Müdürlüğü, 3. Kat Evrak Servisi, ██████████████████████████████████████████"
+  },
+  {
+   "id": "K5-189",
+   "tur": "PLAKA",
+   "durum": "kacan",
+   "deger": "12  BZ 161",
+   "acikta": "12  BZ 161"
+  },
+  {
+   "id": "K5-192",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "Gül",
+   "acikta": "Gül"
+  },
+  {
+   "id": "K5-193",
+   "tur": "IBAN",
+   "durum": "kismi",
+   "deger": "TR58-0619-2092-0688-6788-6030-46",
+   "acikta": "TR██████████████████████████████"
+  },
+  {
+   "id": "K5-196",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "Mine",
+   "acikta": "Mine"
+  },
+  {
+   "id": "K5-200",
+   "tur": "AD",
+   "durum": "kismi",
+   "deger": "Orkun Aytekin",
+   "acikta": "Orkun ███████"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+Code (perde/, tests/, and the scripts in reports/: *.py, *.sh): MIT License, see LICENSE-MIT.
+
+Data, results and documentation (data/, sonuc/, reports/ other than the scripts, README.md, KONUM.md,
+SONUC.md): Creative Commons Attribution 4.0 International (CC-BY-4.0)
+  https://creativecommons.org/licenses/by/4.0/legalcode
+  Full text: LICENSE-DATA-CC-BY-4.0.txt

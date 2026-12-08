@@ -1,0 +1,218 @@
+{
+ "metin_sayisi": 200,
+ "varlik_sayisi": 703,
+ "tam_yakalama": 693,
+ "sizinti_orani": 0.01422475106685633,
+ "deger_sizintisi": 0.012802275960170697,
+ "karakter_sizintisi": 0.008192067483169762,
+ "fazla_maske_orani": 0.015600405750463465,
+ "tahmin_sayisi": 710,
+ "yanlis_alarm": 16,
+ "yanlis_alarm_orani": 0.022535211267605635,
+ "turler": {
+  "AD": {
+   "toplam": 197,
+   "tam": 191,
+   "kismi": 2,
+   "kacan": 4,
+   "tur_dogru": 189,
+   "deger_sizan": 5,
+   "yakalama": 0.9695431472081218,
+   "tahmin": 197,
+   "yanlis_alarm": 6
+  },
+  "TCKN": {
+   "toplam": 59,
+   "tam": 59,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 56,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 57,
+   "yanlis_alarm": 0
+  },
+  "VKN": {
+   "toplam": 38,
+   "tam": 38,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 35,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 37,
+   "yanlis_alarm": 0
+  },
+  "IBAN": {
+   "toplam": 35,
+   "tam": 35,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 35,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 35,
+   "yanlis_alarm": 0
+  },
+  "TEL": {
+   "toplam": 56,
+   "tam": 56,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 56,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 59,
+   "yanlis_alarm": 1
+  },
+  "EPOSTA": {
+   "toplam": 38,
+   "tam": 38,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 38,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 38,
+   "yanlis_alarm": 0
+  },
+  "ADRES": {
+   "toplam": 71,
+   "tam": 67,
+   "kismi": 4,
+   "kacan": 0,
+   "tur_dogru": 67,
+   "deger_sizan": 4,
+   "yakalama": 0.9436619718309859,
+   "tahmin": 77,
+   "yanlis_alarm": 5
+  },
+  "TESISAT": {
+   "toplam": 41,
+   "tam": 41,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 38,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 68,
+   "yanlis_alarm": 1
+  },
+  "SOZLESME": {
+   "toplam": 43,
+   "tam": 43,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 14,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 14,
+   "yanlis_alarm": 0
+  },
+  "SAYAC": {
+   "toplam": 52,
+   "tam": 52,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 49,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 54,
+   "yanlis_alarm": 2
+  },
+  "PLAKA": {
+   "toplam": 37,
+   "tam": 37,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 37,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 38,
+   "yanlis_alarm": 1
+  },
+  "KART": {
+   "toplam": 36,
+   "tam": 36,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 36,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 36,
+   "yanlis_alarm": 0
+  }
+ },
+ "kacanlar": [
+  {
+   "id": "K4-005",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "Yağmur",
+   "acikta": "Yağmur"
+  },
+  {
+   "id": "K4-011",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "Mirsad Avdić",
+   "acikta": "Mirsad Avdić"
+  },
+  {
+   "id": "K4-021",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "Ada Su",
+   "acikta": "Ada Su"
+  },
+  {
+   "id": "K4-037",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "M. Altun",
+   "acikta": "M. Altun"
+  },
+  {
+   "id": "K4-069",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Köy İçi, Karlık Mezrası, Bayburt Merkez / Bayburt",
+   "acikta": "Köy İçi, ████████████████████████████████████████"
+  },
+  {
+   "id": "K4-127",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Gazi Üniversitesi Beşevler Kampüsü, Yurt Binası C, Yenimahalle / Ankara",
+   "acikta": "Gazi Üniversitesi █████████████████████████████████████████████████████"
+  },
+  {
+   "id": "K4-139",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Cumhuriyet İlkokulu, Hürriyet Mah. Okul Sk. No:1, Safranbolu / Karabük",
+   "acikta": "Cumhuriyet İlkokulu, █████████████████████████████████████████████████"
+  },
+  {
+   "id": "K4-140",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Fen Fakültesi Yanı, Merkez Yerleşke, Bilecik Merkez / Bilecik",
+   "acikta": "Fen Fakültesi Yanı, █████████████████████████████████████████"
+  },
+  {
+   "id": "K4-162",
+   "tur": "AD",
+   "durum": "kismi",
+   "deger": "MURAT C. ALBAYRAK",
+   "acikta": "███████. ALBAYRAK"
+  },
+  {
+   "id": "K4-180",
+   "tur": "AD",
+   "durum": "kismi",
+   "deger": "A. E. Yavuz",
+   "acikta": "A. E. █████"
+  }
+ ]
+}

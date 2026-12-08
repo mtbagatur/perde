@@ -1,0 +1,36 @@
+{"id": "g001", "kanal": "çağrı", "text": "Abone <AD>Ahmet Yılmaz</AD> aradı, TC <TCKN>17899232023</TCKN>, tesisat no <TESISAT>8531843203</TESISAT>. 3 gündür elektrik yok dedi."}
+{"id": "g002", "kanal": "çağrı", "text": "<AD>zeynep kara</AD> arayip faturasinin yuksek geldigini soyledi. tel <TEL>0532 533 34 83</TEL>, sozlesme hesap no <SOZLESME>7107695985</SOZLESME>."}
+{"id": "g003", "kanal": "eposta", "text": "Merhaba, ben <AD>Mehmet Öztürk</AD>. <ADRES>Cumhuriyet Mah. Atatürk Cad. No:12 D:5 Nilüfer/Bursa</ADRES> adresindeki sayacım (<SAYAC>AEL68715184</SAYAC>) yanlış okunmuş. Bana <EPOSTA>mehmet.ozturk@ornek.com</EPOSTA> adresinden dönebilirsiniz."}
+{"id": "g004", "kanal": "sohbet", "text": "slm <TESISAT>6430340824</TESISAT> nolu yerde elektrik yok ne zaman gelir"}
+{"id": "g005", "kanal": "iş emri", "text": "İş emri 2026/4471: <ADRES>Yeni Mah. 1453. Sok. No:7 Kayapınar Diyarbakır</ADRES>, sayaç seri no <SAYAC>715225651</SAYAC> değişimi. TR-34 fiderinden besleniyor. İrtibat: <AD>Hasan Demir</AD> <TEL>+90 505 411 40 79</TEL>."}
+{"id": "g006", "kanal": "şikâyet", "text": "Başvuru no 2026118845. <AD>Fatma Nur Aksoy</AD> (TCKN: <TCKN>55100408991</TCKN>) 15.11.2026 tarihli 1.245,60 TL faturaya itiraz ediyor."}
+{"id": "g007", "kanal": "arıza", "text": "Arıza kaydı 558231: <ADRES>bağlar mah 12. sk no:4 kat:2 bağlar/diyarbakır</ADRES> trafo arızası, 14:30'da ekip yönlendirildi."}
+{"id": "g008", "kanal": "kaçak", "text": "Kaçak tespit tutanağı: <AD>İbrahim Çelik</AD> adına kayıtlı <TESISAT>58737856</TESISAT> numaralı tesisatta sayaca müdahale tespit edildi. Araç plakası <PLAKA>21 ABC 123</PLAKA>."}
+{"id": "g009", "kanal": "fatura", "text": "İade için IBAN: <IBAN>TR58 9042 2396 2166 6655 8318 67</IBAN>, hesap sahibi <AD>Ayşe Güler</AD>. Tutar 320 TL."}
+{"id": "g010", "kanal": "fatura", "text": "iadeyi <IBAN>TR181006288417672917228726</IBAN> hesabina yatirin lutfen"}
+{"id": "g011", "kanal": "çağrı", "text": "Müşteri kart ile ödeme yapamadığını bildirdi, kart no <KART>4920 3056 8423 2129</KART>. 2.150 kWh tüketim görünüyor."}
+{"id": "g012", "kanal": "eposta", "text": "Firma: Örnek Tekstil Ltd. Şti., VKN <VKN>7400266817</VKN>. Yetkili <AD>Murat Şahin</AD>, tel <TEL>0224 409 91 12</TEL>."}
+{"id": "g013", "kanal": "sohbet", "text": "ben <AD>ali riza korkmaz</AD> tc <TCKN>88622080833</TCKN> borcumu ogrenmek istiyorum"}
+{"id": "g014", "kanal": "çağrı", "text": "<AD>Elif Hanım</AD> aradı; kesinti 6446 sayılı kanunun 12. maddesine aykırı diyor. Çağrı no 77120045."}
+{"id": "g015", "kanal": "iş emri", "text": "Saha ekibi: <ADRES>Kazım Karabekir Cd. No: 45/3 Yenişehir Mersin</ADRES> adresinde sayaç sökme. Sözleşme <SOZLESME>239295468823</SOZLESME>."}
+{"id": "g016", "kanal": "şikâyet", "text": "CİMER başvurusu 2601234567: <AD>Osman Kaya</AD>, <TEL>5328888599</TEL>, <EPOSTA>osmankaya1975@mail.com.tr</EPOSTA>. 3 aydır faturası 900 TL üstü geliyor."}
+{"id": "g017", "kanal": "arıza", "text": "34 nolu trafoda arıza, 120 abone etkilendi. Tahmini enerji verme saati 18:00."}
+{"id": "g018", "kanal": "fatura", "text": "Kasım 2026 faturası 1.872,45 TL, tüketim 412 kWh, son ödeme 05.12.2026. Tesisat: <TESISAT>621119656</TESISAT>"}
+{"id": "g019", "kanal": "sohbet", "text": "merhaba sayac numaram <SAYAC>55683470</SAYAC> endeks yanlis girilmis"}
+{"id": "g020", "kanal": "çağrı", "text": "Abone <AD>GÜLŞEN YILDIRIM</AD>, T.C. <TCKN>59277293779</TCKN>, cep <TEL>0 (542) 640 06 06</TEL>, adres <ADRES>İstiklal Mah. Gül Sok. No:3 Daire:8 Odunpazarı/Eskişehir</ADRES>."}
+{"id": "g021", "kanal": "kaçak", "text": "Tutanak özeti: <PLAKA>63 KL 4521</PLAKA> plakalı araçla gelen <AD>Yusuf Arslan</AD> mührü kırdığını kabul etti. Sayaç <SAYAC>MSY-59843162</SAYAC>."}
+{"id": "g022", "kanal": "eposta", "text": "Sayın yetkili, <SOZLESME>5614693093</SOZLESME> numaralı sözleşme hesabım için tahliye talep ediyorum. <AD>Serkan Polat</AD>"}
+{"id": "g023", "kanal": "çağrı", "text": "<AD>Hatice Doğan</AD>'ın eşi <AD>Kemal Bey</AD> aradı, abone no <TESISAT>4246352490</TESISAT>."}
+{"id": "g024", "kanal": "iş emri", "text": "DM-12 direğinde hat kopması. Fider F-07, trafo TR-112. Ekip 3 saat 20 dakikada tamamladı."}
+{"id": "g025", "kanal": "sohbet", "text": "tel no <TEL>0555-739-96-28</TEL> beni arayin. adres <ADRES>fatih mah. lale sk. no 9 d 2 osmangazi bursa</ADRES>"}
+{"id": "g026", "kanal": "fatura", "text": "Abonenin 3 dönem borcu toplam 4.310 TL. Taksit için <AD>Emine Koç</AD> <TCKN>399 301 649 21</TCKN> kimlik numarasıyla başvurdu."}
+{"id": "g027", "kanal": "şikâyet", "text": "Güneş enerjisi santrali bağlantı başvurusu hakkında bilgi istiyorum, başvuru 2026/9981."}
+{"id": "g028", "kanal": "çağrı", "text": "Müşteri <AD>Deniz Aydın</AD> yağmur sonrası kesinti olduğunu söyledi. <TESISAT>5000267298</TESISAT>"}
+{"id": "g029", "kanal": "eposta", "text": "Vergi no: <VKN>2510197451</VKN> olan firmamızın <TESISAT>7650425819</TESISAT> ve <TESISAT>7392877556</TESISAT> nolu tesisatları için güç artırımı istiyoruz."}
+{"id": "g030", "kanal": "kaçak", "text": "<ADRES>Şehitlik Mah. 5. Cad. No:21</ADRES> adresinde <AD>Bekir Tekin</AD>'e ait işyerinde kaçak kullanım; tahakkuk 18.450 TL."}
+{"id": "g031", "kanal": "sohbet", "text": "kredi kartim <KART>4212326702136818</KART> ile odeme yaptim dekont no 99812034 ama borc gorunuyor"}
+{"id": "g032", "kanal": "çağrı", "text": "Sayın <AD>Nurcan Bozkurt</AD>, <TEL>905723236902</TEL> numaranıza bilgilendirme SMS'i gönderilmiştir."}
+{"id": "g033", "kanal": "arıza", "text": "Kesinti 30.11.2026 09:00-13:00 arası planlı. Etkilenen: 16 Bursa, Nilüfer ilçesi. Madde 26 kapsamında bildirim yapıldı."}
+{"id": "g034", "kanal": "iş emri", "text": "Sayaç değişimi: eski <SAYAC>79946555</SAYAC>, yeni <SAYAC>KHL174578631</SAYAC>. Abone <AD>Tuğba Erdem</AD>, <ADRES>Barış Mah. Çınar Sk. No:14/2 Çankaya/Ankara</ADRES>."}
+{"id": "g035", "kanal": "eposta", "text": "<EPOSTA>info@ornekmarket.com</EPOSTA> adresinden yazıyoruz. Plaka <PLAKA>34ABC12</PLAKA> ile gelen ekip sayacı söktü."}
+{"id": "g036", "kanal": "çağrı", "text": "Abone borcunu <AD>mustafa</AD> adına kayıtlı <IBAN>TR151837784664565256464937</IBAN> ibanından ödeyeceğini söyledi."}

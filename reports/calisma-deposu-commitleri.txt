@@ -1,0 +1,20 @@
+Çalışma deposunun commit listesi, ilk commit'ten son ölçüme (c0f82ac) kadar.
+Bu depodan doğrulanamaz; sıranın kaydıdır. Etiketli commit'lerdeki kod ağacı bu depodaki aynı adlı
+etiketle aynıdır (README, "This repository").
+Biçim: kısa kimlik | yazar tarihi (yerel saat) | etiket | mesaj
+
+a16e412 | 2026-11-30 13:11 | donuk-v1 | Perde: Türkçe kişisel veri maskeleyici ve hibrit LLM geçidi
+3aefa2a | 2026-11-30 13:13 | donuk-v2 | Kör set 1 sonrası düzeltmeler: hatalı uzunlukta IBAN, birleşen noktalı e-posta, cümle sınırını aşan bağlam, genel 'sokak' kelimesi
+d9efad1 | 2026-11-30 13:13 | - | SONUC.md: kör set 1 ölçümü, nedenler ve sınırlar; ikinci set brief'i
+bb01846 | 2026-12-03 18:19 | - | Kör set 2: donuk-v2 ölçümü ve rapor
+ba34db9 | 2026-12-03 18:33 | - | Denetim 03.12: kör set 1-2 körlüğü, ölçümün bağımsız yeniden hesabı, set riskleri, rakipler
+e480428 | 2026-12-03 18:40 | - | Denetim: brief örnekleri ve dejenere değerler notu
+8f94783 | 2026-12-03 18:40 | - | donuk-v3 düzeltmeleri: bağlam yakınlığı, harf önekli sayaç, soyad-virgül-ad, kesmeli soyad, çıplak kapı no, ek adlar
+603abe1 | 2026-12-03 18:44 | donuk-v3 | Set 1/geliştirme TCKN'leri sağlaması bozuk değerlerle değiştirildi; gruplu 11 hane; değer sızıntısı ölçüsü
+298c5f1 | 2026-12-03 19:03 | - | Kör set 3: donuk-v3 tek koşu ve rapor (sızıntı %9,7; değer %9,2)
+5b4a364 | 2026-12-03 19:27 | donuk-v4 | donuk-v4: biçimden bağımsız rakam zinciri, yapısal adres ayrıştırıcı, ad yapısı kuralları
+6c4006f | 2026-12-03 19:46 | - | Kör set 4: donuk-v4 tek koşu ve rapor (sızıntı %6,7; değer %4,3; enerji eşiği tutmadı)
+964b2c4 | 2026-12-03 21:13 | - | Kör set 5: önceden yazılı ölçüt (son tur)
+64e396d | 2026-12-03 22:07 | donuk-v5 | donuk-v5: belirsiz kayıt kelimesi maskeler, bileşik ve dolgulu sözlü sayı, virgüllü grup, küçük harf plaka, bitişik önek, adres kuyruğu, yanlış alarm azaltma
+7b716d6 | 2026-12-03 22:07 | - | Kör set 5 alındı (açılmadı): set, sha256, brief, üretici araç sayımı, koşu betiği, ölçüm tanımı eki
+c0f82ac | 2026-12-03 22:24 | - | Kör set 5: donuk-v5 tek koşu ve rapor (sızıntı %3,9; değer %3,3; yanlış alarm %4,5; dört ölçüt tutmadı)

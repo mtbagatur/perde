@@ -1,0 +1,667 @@
+{
+ "metin_sayisi": 120,
+ "varlik_sayisi": 480,
+ "tam_yakalama": 404,
+ "sizinti_orani": 0.15833333333333333,
+ "karakter_sizintisi": 0.13797634691195795,
+ "fazla_maske_orani": 0.021191841937539833,
+ "tahmin_sayisi": 454,
+ "yanlis_alarm": 19,
+ "yanlis_alarm_orani": 0.04185022026431718,
+ "turler": {
+  "AD": {
+   "toplam": 40,
+   "tam": 30,
+   "kismi": 0,
+   "kacan": 10,
+   "tur_dogru": 30,
+   "yakalama": 0.75,
+   "tahmin": 30,
+   "yanlis_alarm": 0
+  },
+  "TCKN": {
+   "toplam": 40,
+   "tam": 40,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 40,
+   "yakalama": 1.0,
+   "tahmin": 40,
+   "yanlis_alarm": 0
+  },
+  "VKN": {
+   "toplam": 40,
+   "tam": 40,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 16,
+   "yakalama": 1.0,
+   "tahmin": 22,
+   "yanlis_alarm": 0
+  },
+  "IBAN": {
+   "toplam": 40,
+   "tam": 0,
+   "kismi": 21,
+   "kacan": 19,
+   "tur_dogru": 0,
+   "yakalama": 0.0,
+   "tahmin": 0,
+   "yanlis_alarm": 0
+  },
+  "TEL": {
+   "toplam": 40,
+   "tam": 40,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 40,
+   "yakalama": 1.0,
+   "tahmin": 48,
+   "yanlis_alarm": 0
+  },
+  "EPOSTA": {
+   "toplam": 40,
+   "tam": 30,
+   "kismi": 10,
+   "kacan": 0,
+   "tur_dogru": 30,
+   "yakalama": 0.75,
+   "tahmin": 40,
+   "yanlis_alarm": 0
+  },
+  "ADRES": {
+   "toplam": 40,
+   "tam": 40,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 40,
+   "yakalama": 1.0,
+   "tahmin": 59,
+   "yanlis_alarm": 19
+  },
+  "TESISAT": {
+   "toplam": 40,
+   "tam": 40,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 36,
+   "yakalama": 1.0,
+   "tahmin": 94,
+   "yanlis_alarm": 0
+  },
+  "SOZLESME": {
+   "toplam": 40,
+   "tam": 24,
+   "kismi": 0,
+   "kacan": 16,
+   "tur_dogru": 0,
+   "yakalama": 0.6,
+   "tahmin": 0,
+   "yanlis_alarm": 0
+  },
+  "SAYAC": {
+   "toplam": 40,
+   "tam": 40,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 20,
+   "yakalama": 1.0,
+   "tahmin": 20,
+   "yanlis_alarm": 0
+  },
+  "PLAKA": {
+   "toplam": 40,
+   "tam": 40,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 40,
+   "yakalama": 1.0,
+   "tahmin": 40,
+   "yanlis_alarm": 0
+  },
+  "KART": {
+   "toplam": 40,
+   "tam": 40,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 40,
+   "yakalama": 1.0,
+   "tahmin": 61,
+   "yanlis_alarm": 0
+  }
+ },
+ "kacanlar": [
+  {
+   "id": "KOR-001",
+   "tur": "IBAN",
+   "durum": "kismi",
+   "deger": "TR71 9410 4165 3482 1000 9255 4658",
+   "acikta": "TR71 ███████████████████ 9255 4658"
+  },
+  {
+   "id": "KOR-004",
+   "tur": "IBAN",
+   "durum": "kacan",
+   "deger": "TR51437636807274101185641503",
+   "acikta": "TR51437636807274101185641503"
+  },
+  {
+   "id": "KOR-006",
+   "tur": "SOZLESME",
+   "durum": "kacan",
+   "deger": "95123480",
+   "acikta": "95123480"
+  },
+  {
+   "id": "KOR-007",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "duru aydın",
+   "acikta": "duru aydın"
+  },
+  {
+   "id": "KOR-007",
+   "tur": "IBAN",
+   "durum": "kismi",
+   "deger": "TR61 4667 9981 0851 2100 4053 8458",
+   "acikta": "TR61 ███████████████████ 4053 8458"
+  },
+  {
+   "id": "KOR-008",
+   "tur": "EPOSTA",
+   "durum": "kismi",
+   "deger": "i̇dil.karaca@ornek.test",
+   "acikta": "i̇█████████████████████"
+  },
+  {
+   "id": "KOR-010",
+   "tur": "IBAN",
+   "durum": "kismi",
+   "deger": "TR53 4859 5922 3523 2156 9780 4088",
+   "acikta": "TR53 ███████████████████ 9780 4088"
+  },
+  {
+   "id": "KOR-012",
+   "tur": "SOZLESME",
+   "durum": "kacan",
+   "deger": "6651990445",
+   "acikta": "6651990445"
+  },
+  {
+   "id": "KOR-013",
+   "tur": "IBAN",
+   "durum": "kismi",
+   "deger": "TR95 2023 8812 9482 0253 4976 9858",
+   "acikta": "TR95 ███████████████████ 4976 9858"
+  },
+  {
+   "id": "KOR-016",
+   "tur": "IBAN",
+   "durum": "kacan",
+   "deger": "TR83394253735301720687690184",
+   "acikta": "TR83394253735301720687690184"
+  },
+  {
+   "id": "KOR-019",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "duru aydın",
+   "acikta": "duru aydın"
+  },
+  {
+   "id": "KOR-019",
+   "tur": "IBAN",
+   "durum": "kacan",
+   "deger": "TR05000427337111184309297882",
+   "acikta": "TR05000427337111184309297882"
+  },
+  {
+   "id": "KOR-020",
+   "tur": "EPOSTA",
+   "durum": "kismi",
+   "deger": "i̇dil.karaca@ornek.test",
+   "acikta": "i̇█████████████████████"
+  },
+  {
+   "id": "KOR-021",
+   "tur": "SOZLESME",
+   "durum": "kacan",
+   "deger": "52789374",
+   "acikta": "52789374"
+  },
+  {
+   "id": "KOR-022",
+   "tur": "IBAN",
+   "durum": "kacan",
+   "deger": "TR87069234983825703470209042",
+   "acikta": "TR87069234983825703470209042"
+  },
+  {
+   "id": "KOR-025",
+   "tur": "IBAN",
+   "durum": "kismi",
+   "deger": "TR11 3285 8190 0284 2630 9844 1715",
+   "acikta": "TR11 ███████████████████ 9844 1715"
+  },
+  {
+   "id": "KOR-027",
+   "tur": "SOZLESME",
+   "durum": "kacan",
+   "deger": "4551431722",
+   "acikta": "4551431722"
+  },
+  {
+   "id": "KOR-028",
+   "tur": "IBAN",
+   "durum": "kismi",
+   "deger": "TR58 2710 1530 0045 5963 7687 5694",
+   "acikta": "TR58 ███████████████████ 7687 5694"
+  },
+  {
+   "id": "KOR-031",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "duru aydın",
+   "acikta": "duru aydın"
+  },
+  {
+   "id": "KOR-031",
+   "tur": "IBAN",
+   "durum": "kismi",
+   "deger": "TR25 4821 3388 7066 0487 9075 2855",
+   "acikta": "TR25 ███████████████████ 9075 2855"
+  },
+  {
+   "id": "KOR-032",
+   "tur": "EPOSTA",
+   "durum": "kismi",
+   "deger": "i̇dil.karaca@ornek.test",
+   "acikta": "i̇█████████████████████"
+  },
+  {
+   "id": "KOR-034",
+   "tur": "IBAN",
+   "durum": "kacan",
+   "deger": "TR93298124398528116405203682",
+   "acikta": "TR93298124398528116405203682"
+  },
+  {
+   "id": "KOR-036",
+   "tur": "SOZLESME",
+   "durum": "kacan",
+   "deger": "78314561",
+   "acikta": "78314561"
+  },
+  {
+   "id": "KOR-037",
+   "tur": "IBAN",
+   "durum": "kacan",
+   "deger": "TR26023863432791661118116429",
+   "acikta": "TR26023863432791661118116429"
+  },
+  {
+   "id": "KOR-039",
+   "tur": "SOZLESME",
+   "durum": "kacan",
+   "deger": "525080067",
+   "acikta": "525080067"
+  },
+  {
+   "id": "KOR-040",
+   "tur": "IBAN",
+   "durum": "kismi",
+   "deger": "TR64 5337 2022 6951 1200 0036 0634",
+   "acikta": "TR64 ███████████████████ 0036 0634"
+  },
+  {
+   "id": "KOR-043",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "duru aydın",
+   "acikta": "duru aydın"
+  },
+  {
+   "id": "KOR-043",
+   "tur": "IBAN",
+   "durum": "kacan",
+   "deger": "TR35409631806816510401362325",
+   "acikta": "TR35409631806816510401362325"
+  },
+  {
+   "id": "KOR-044",
+   "tur": "EPOSTA",
+   "durum": "kismi",
+   "deger": "i̇dil.karaca@ornek.test",
+   "acikta": "i̇█████████████████████"
+  },
+  {
+   "id": "KOR-046",
+   "tur": "IBAN",
+   "durum": "kacan",
+   "deger": "TR05618716368340809660443839",
+   "acikta": "TR05618716368340809660443839"
+  },
+  {
+   "id": "KOR-049",
+   "tur": "IBAN",
+   "durum": "kismi",
+   "deger": "TR62 8024 9392 0318 0647 0569 9837",
+   "acikta": "TR62 ███████████████████ 0569 9837"
+  },
+  {
+   "id": "KOR-052",
+   "tur": "IBAN",
+   "durum": "kacan",
+   "deger": "TR55208218443516623812030482",
+   "acikta": "TR55208218443516623812030482"
+  },
+  {
+   "id": "KOR-055",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "duru aydın",
+   "acikta": "duru aydın"
+  },
+  {
+   "id": "KOR-055",
+   "tur": "IBAN",
+   "durum": "kismi",
+   "deger": "TR82 4817 7196 5301 4535 1486 9654",
+   "acikta": "TR82 ███████████████████ 1486 9654"
+  },
+  {
+   "id": "KOR-056",
+   "tur": "EPOSTA",
+   "durum": "kismi",
+   "deger": "i̇dil.karaca@ornek.test",
+   "acikta": "i̇█████████████████████"
+  },
+  {
+   "id": "KOR-057",
+   "tur": "SOZLESME",
+   "durum": "kacan",
+   "deger": "4371641607",
+   "acikta": "4371641607"
+  },
+  {
+   "id": "KOR-058",
+   "tur": "IBAN",
+   "durum": "kacan",
+   "deger": "TR95838573076752261287901081",
+   "acikta": "TR95838573076752261287901081"
+  },
+  {
+   "id": "KOR-061",
+   "tur": "IBAN",
+   "durum": "kismi",
+   "deger": "TR69 4529 4544 4264 2748 1245 6975",
+   "acikta": "TR69 ███████████████████ 1245 6975"
+  },
+  {
+   "id": "KOR-063",
+   "tur": "SOZLESME",
+   "durum": "kacan",
+   "deger": "998839718478",
+   "acikta": "998839718478"
+  },
+  {
+   "id": "KOR-064",
+   "tur": "IBAN",
+   "durum": "kacan",
+   "deger": "TR93662127281583212687835215",
+   "acikta": "TR93662127281583212687835215"
+  },
+  {
+   "id": "KOR-067",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "duru aydın",
+   "acikta": "duru aydın"
+  },
+  {
+   "id": "KOR-067",
+   "tur": "IBAN",
+   "durum": "kacan",
+   "deger": "TR06980613491839277763617131",
+   "acikta": "TR06980613491839277763617131"
+  },
+  {
+   "id": "KOR-068",
+   "tur": "EPOSTA",
+   "durum": "kismi",
+   "deger": "i̇dil.karaca@ornek.test",
+   "acikta": "i̇█████████████████████"
+  },
+  {
+   "id": "KOR-070",
+   "tur": "IBAN",
+   "durum": "kacan",
+   "deger": "TR74112139594204697099324657",
+   "acikta": "TR74112139594204697099324657"
+  },
+  {
+   "id": "KOR-072",
+   "tur": "SOZLESME",
+   "durum": "kacan",
+   "deger": "9548931373",
+   "acikta": "9548931373"
+  },
+  {
+   "id": "KOR-073",
+   "tur": "IBAN",
+   "durum": "kacan",
+   "deger": "TR90041032972198211011903952",
+   "acikta": "TR90041032972198211011903952"
+  },
+  {
+   "id": "KOR-076",
+   "tur": "IBAN",
+   "durum": "kismi",
+   "deger": "TR61 1072 6073 6024 8224 1886 1389",
+   "acikta": "TR61 ███████████████████ 1886 1389"
+  },
+  {
+   "id": "KOR-078",
+   "tur": "SOZLESME",
+   "durum": "kacan",
+   "deger": "883386401991",
+   "acikta": "883386401991"
+  },
+  {
+   "id": "KOR-079",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "duru aydın",
+   "acikta": "duru aydın"
+  },
+  {
+   "id": "KOR-079",
+   "tur": "IBAN",
+   "durum": "kacan",
+   "deger": "TR64511660141060593720629530",
+   "acikta": "TR64511660141060593720629530"
+  },
+  {
+   "id": "KOR-080",
+   "tur": "EPOSTA",
+   "durum": "kismi",
+   "deger": "i̇dil.karaca@ornek.test",
+   "acikta": "i̇█████████████████████"
+  },
+  {
+   "id": "KOR-082",
+   "tur": "IBAN",
+   "durum": "kismi",
+   "deger": "TR89 5055 7628 0940 0251 9535 2859",
+   "acikta": "TR89 ███████████████████ 9535 2859"
+  },
+  {
+   "id": "KOR-084",
+   "tur": "SOZLESME",
+   "durum": "kacan",
+   "deger": "251304192",
+   "acikta": "251304192"
+  },
+  {
+   "id": "KOR-085",
+   "tur": "IBAN",
+   "durum": "kacan",
+   "deger": "TR30886827153948691962232306",
+   "acikta": "TR30886827153948691962232306"
+  },
+  {
+   "id": "KOR-088",
+   "tur": "IBAN",
+   "durum": "kacan",
+   "deger": "TR41797751779254417007369141",
+   "acikta": "TR41797751779254417007369141"
+  },
+  {
+   "id": "KOR-090",
+   "tur": "SOZLESME",
+   "durum": "kacan",
+   "deger": "07625411154",
+   "acikta": "07625411154"
+  },
+  {
+   "id": "KOR-091",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "duru aydın",
+   "acikta": "duru aydın"
+  },
+  {
+   "id": "KOR-091",
+   "tur": "IBAN",
+   "durum": "kismi",
+   "deger": "TR23 8432 4631 8987 5204 8486 5748",
+   "acikta": "TR23 ███████████████████ 8486 5748"
+  },
+  {
+   "id": "KOR-092",
+   "tur": "EPOSTA",
+   "durum": "kismi",
+   "deger": "i̇dil.karaca@ornek.test",
+   "acikta": "i̇█████████████████████"
+  },
+  {
+   "id": "KOR-094",
+   "tur": "IBAN",
+   "durum": "kacan",
+   "deger": "TR51607361759383003437199884",
+   "acikta": "TR51607361759383003437199884"
+  },
+  {
+   "id": "KOR-097",
+   "tur": "IBAN",
+   "durum": "kismi",
+   "deger": "TR32 8790 4443 0420 2552 2809 7236",
+   "acikta": "TR32 ███████████████████ 2809 7236"
+  },
+  {
+   "id": "KOR-099",
+   "tur": "SOZLESME",
+   "durum": "kacan",
+   "deger": "094828973",
+   "acikta": "094828973"
+  },
+  {
+   "id": "KOR-100",
+   "tur": "IBAN",
+   "durum": "kismi",
+   "deger": "TR83 9611 4350 2144 1282 8529 6872",
+   "acikta": "TR83 ███████████████████ 8529 6872"
+  },
+  {
+   "id": "KOR-103",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "duru aydın",
+   "acikta": "duru aydın"
+  },
+  {
+   "id": "KOR-103",
+   "tur": "IBAN",
+   "durum": "kismi",
+   "deger": "TR98 4188 4199 4236 6906 1442 1327",
+   "acikta": "TR98 ███████████████████ 1442 1327"
+  },
+  {
+   "id": "KOR-104",
+   "tur": "EPOSTA",
+   "durum": "kismi",
+   "deger": "i̇dil.karaca@ornek.test",
+   "acikta": "i̇█████████████████████"
+  },
+  {
+   "id": "KOR-106",
+   "tur": "IBAN",
+   "durum": "kismi",
+   "deger": "TR27 9212 0669 7474 2851 3786 3858",
+   "acikta": "TR27 ███████████████████ 3786 3858"
+  },
+  {
+   "id": "KOR-108",
+   "tur": "SOZLESME",
+   "durum": "kacan",
+   "deger": "157234861061",
+   "acikta": "157234861061"
+  },
+  {
+   "id": "KOR-109",
+   "tur": "IBAN",
+   "durum": "kismi",
+   "deger": "TR88 8005 9230 0397 5885 9592 8005",
+   "acikta": "TR88 ███████████████████ 9592 8005"
+  },
+  {
+   "id": "KOR-111",
+   "tur": "SOZLESME",
+   "durum": "kacan",
+   "deger": "73369669",
+   "acikta": "73369669"
+  },
+  {
+   "id": "KOR-112",
+   "tur": "IBAN",
+   "durum": "kismi",
+   "deger": "TR77 9731 2605 1159 4570 7251 3169",
+   "acikta": "TR77 ███████████████████ 7251 3169"
+  },
+  {
+   "id": "KOR-115",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "duru aydın",
+   "acikta": "duru aydın"
+  },
+  {
+   "id": "KOR-115",
+   "tur": "IBAN",
+   "durum": "kacan",
+   "deger": "TR62172608024316477347746427",
+   "acikta": "TR62172608024316477347746427"
+  },
+  {
+   "id": "KOR-116",
+   "tur": "EPOSTA",
+   "durum": "kismi",
+   "deger": "i̇dil.karaca@ornek.test",
+   "acikta": "i̇█████████████████████"
+  },
+  {
+   "id": "KOR-117",
+   "tur": "SOZLESME",
+   "durum": "kacan",
+   "deger": "6801862307",
+   "acikta": "6801862307"
+  },
+  {
+   "id": "KOR-118",
+   "tur": "IBAN",
+   "durum": "kismi",
+   "deger": "TR08 4204 6865 2757 4817 2270 1093",
+   "acikta": "TR08 ███████████████████ 2270 1093"
+  }
+ ]
+}

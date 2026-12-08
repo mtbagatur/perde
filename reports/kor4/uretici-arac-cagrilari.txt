@@ -1,0 +1,11 @@
+# Kör set 4 üretici transkripti: araç çağrısı denetimi (seti açmadan; yalnız araç çağrısı girdileri)
+## Araç sayımı
+     24 Bash
+      1 Teslim
+## Dizin dışı yol / hassas desen eşleşmeleri (araç çağrısı girdileri, yalnız eşleşen parça)
+      1 ../kor4-yedek
+      1 ../kor4-yedek`)
+## cd hedefleri
+     24 cd <üretim dizini>
+## Engellenen çağrılar (hata dönen araç sonucu)
+İzin sistemi bu çağrıyı engelledi. Gerekçe: [Destructive or Unwanted Actions].

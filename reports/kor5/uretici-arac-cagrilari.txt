@@ -1,0 +1,17 @@
+Araç çağrıları: {'Bash': 19, 'Teslim': 1}
+Bash çağrılarından üretim dizinine cd ile başlayan: 18/19
+Kalıp sayımı: {}
+
+Eşleşme ayrıntısı (KOŞUDAN SONRA okunur; set metni içerebilir):
+
+
+cd ile başlamayan Bash #0: [7917 karakter; set metni içerebilir, koşudan sonra okunacak]
+
+## Koşudan sonra eklenen (03.12.2026, tek koşu 22:11'de bitti; komut metinleri bundan sonra okundu)
+- cd ile başlamayan tek çağrı (#0): `mkdir -p <üretim dizini>/w && cd <üretim dizini> && cat > w/gen.py <<'EOF' …`. Üretim betiğini yazıyor; üretim dizininin içinde.
+- 19 Bash komutundaki bütün yol belirteçleri: üretim dizini ve altı (27 kez), `/dev/null` (3 kez), `cd ..` (2 kez; `w/` alt dizininden üretim dizinine dönüş). Başka yol yok.
+- Ağ ve gezinme kalıpları (curl, wget, http, pip install, git clone, ssh, scp, requests, urllib, socket, subprocess, os.system, os.walk, glob, find /, locate): 0 eşleşme.
+- Hata dönen araç sonucu: 5 (#8, #9, #12, #13, #15). Hepsi üreticinin kendi betik hataları (assert, eksik dosya, kendi kontrolünün bulduğu etiket hatası). İzin sistemi engeli: 0.
+- Üreticinin bağlamına brief dışında dört genel talimat ve not dosyası girdi. "perde" yalnız birinin tek satırında geçiyor: proje adı, yolu ve "kör set kod donmadan açılmaz" notu. Kural, kod, test cümlesi ya da kaçak deseni yok ("donuk" ve "maskele": 0 eşleşme).
+- Üreticiye giden metin depodaki brief dosyasından üç yerde farklı; aynısı `reports/kor5/ureticiye-giden-istem.txt`.
+- Üretim 03.12.2026 21:14:44–21:26:18 (yerel saat).

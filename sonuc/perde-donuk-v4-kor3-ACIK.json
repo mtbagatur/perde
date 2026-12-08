@@ -1,0 +1,197 @@
+{
+ "metin_sayisi": 180,
+ "varlik_sayisi": 661,
+ "tam_yakalama": 654,
+ "sizinti_orani": 0.01059001512859304,
+ "deger_sizintisi": 0.009077155824508321,
+ "karakter_sizintisi": 0.00969848281159977,
+ "fazla_maske_orani": 0.012466182165402366,
+ "tahmin_sayisi": 664,
+ "yanlis_alarm": 8,
+ "yanlis_alarm_orani": 0.012048192771084338,
+ "turler": {
+  "AD": {
+   "toplam": 163,
+   "tam": 163,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 163,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 168,
+   "yanlis_alarm": 4
+  },
+  "TCKN": {
+   "toplam": 43,
+   "tam": 43,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 39,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 39,
+   "yanlis_alarm": 0
+  },
+  "VKN": {
+   "toplam": 38,
+   "tam": 38,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 37,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 38,
+   "yanlis_alarm": 0
+  },
+  "IBAN": {
+   "toplam": 37,
+   "tam": 37,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 37,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 37,
+   "yanlis_alarm": 0
+  },
+  "TEL": {
+   "toplam": 53,
+   "tam": 53,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 53,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 58,
+   "yanlis_alarm": 0
+  },
+  "EPOSTA": {
+   "toplam": 40,
+   "tam": 40,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 40,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 40,
+   "yanlis_alarm": 0
+  },
+  "ADRES": {
+   "toplam": 67,
+   "tam": 65,
+   "kismi": 1,
+   "kacan": 1,
+   "tur_dogru": 65,
+   "deger_sizan": 2,
+   "yakalama": 0.9701492537313433,
+   "tahmin": 69,
+   "yanlis_alarm": 3
+  },
+  "TESISAT": {
+   "toplam": 53,
+   "tam": 52,
+   "kismi": 0,
+   "kacan": 1,
+   "tur_dogru": 46,
+   "deger_sizan": 1,
+   "yakalama": 0.9811320754716981,
+   "tahmin": 74,
+   "yanlis_alarm": 0
+  },
+  "SOZLESME": {
+   "toplam": 46,
+   "tam": 45,
+   "kismi": 0,
+   "kacan": 1,
+   "tur_dogru": 21,
+   "deger_sizan": 1,
+   "yakalama": 0.9782608695652174,
+   "tahmin": 21,
+   "yanlis_alarm": 0
+  },
+  "SAYAC": {
+   "toplam": 48,
+   "tam": 45,
+   "kismi": 1,
+   "kacan": 2,
+   "tur_dogru": 44,
+   "deger_sizan": 2,
+   "yakalama": 0.9375,
+   "tahmin": 47,
+   "yanlis_alarm": 1
+  },
+  "PLAKA": {
+   "toplam": 38,
+   "tam": 38,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 38,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 38,
+   "yanlis_alarm": 0
+  },
+  "KART": {
+   "toplam": 35,
+   "tam": 35,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 35,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 35,
+   "yanlis_alarm": 0
+  }
+ },
+ "kacanlar": [
+  {
+   "id": "K3-055",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "çiçekli sokak 9 kuşadası aydın merkez",
+   "acikta": "██████████████████████████████ merkez"
+  },
+  {
+   "id": "K3-101",
+   "tur": "TESISAT",
+   "durum": "kacan",
+   "deger": "34253928",
+   "acikta": "34253928"
+  },
+  {
+   "id": "K3-112",
+   "tur": "SAYAC",
+   "durum": "kismi",
+   "deger": "KRL-5168301573",
+   "acikta": "KRL-██████████"
+  },
+  {
+   "id": "K3-142",
+   "tur": "SAYAC",
+   "durum": "kacan",
+   "deger": "BYL-47861723",
+   "acikta": "BYL-47861723"
+  },
+  {
+   "id": "K3-146",
+   "tur": "SAYAC",
+   "durum": "kacan",
+   "deger": "ZPR740998211",
+   "acikta": "ZPR740998211"
+  },
+  {
+   "id": "K3-149",
+   "tur": "ADRES",
+   "durum": "kacan",
+   "deger": "Esentepe Mah. Lale Sk. Park Evleri B Blok Pendik/İstanbul",
+   "acikta": "Esentepe Mah. Lale Sk. Park Evleri B Blok Pendik/İstanbul"
+  },
+  {
+   "id": "K3-177",
+   "tur": "SOZLESME",
+   "durum": "kacan",
+   "deger": "8077180542",
+   "acikta": "8077180542"
+  }
+ ]
+}

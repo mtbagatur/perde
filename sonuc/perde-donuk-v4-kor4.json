@@ -1,0 +1,477 @@
+{
+ "metin_sayisi": 200,
+ "varlik_sayisi": 703,
+ "tam_yakalama": 656,
+ "sizinti_orani": 0.06685633001422475,
+ "deger_sizintisi": 0.04267425320056899,
+ "karakter_sizintisi": 0.06326547165220213,
+ "fazla_maske_orani": 0.025639231872398475,
+ "tahmin_sayisi": 728,
+ "yanlis_alarm": 53,
+ "yanlis_alarm_orani": 0.07280219780219781,
+ "turler": {
+  "AD": {
+   "toplam": 197,
+   "tam": 191,
+   "kismi": 2,
+   "kacan": 4,
+   "tur_dogru": 189,
+   "deger_sizan": 5,
+   "yakalama": 0.9695431472081218,
+   "tahmin": 229,
+   "yanlis_alarm": 35
+  },
+  "TCKN": {
+   "toplam": 59,
+   "tam": 56,
+   "kismi": 0,
+   "kacan": 3,
+   "tur_dogru": 53,
+   "deger_sizan": 3,
+   "yakalama": 0.9491525423728814,
+   "tahmin": 53,
+   "yanlis_alarm": 0
+  },
+  "VKN": {
+   "toplam": 38,
+   "tam": 38,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 35,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 36,
+   "yanlis_alarm": 0
+  },
+  "IBAN": {
+   "toplam": 35,
+   "tam": 35,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 35,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 35,
+   "yanlis_alarm": 0
+  },
+  "TEL": {
+   "toplam": 56,
+   "tam": 51,
+   "kismi": 0,
+   "kacan": 5,
+   "tur_dogru": 51,
+   "deger_sizan": 0,
+   "yakalama": 0.9107142857142857,
+   "tahmin": 62,
+   "yanlis_alarm": 7
+  },
+  "EPOSTA": {
+   "toplam": 38,
+   "tam": 38,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 38,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 38,
+   "yanlis_alarm": 0
+  },
+  "ADRES": {
+   "toplam": 71,
+   "tam": 52,
+   "kismi": 18,
+   "kacan": 1,
+   "tur_dogru": 52,
+   "deger_sizan": 11,
+   "yakalama": 0.7323943661971831,
+   "tahmin": 72,
+   "yanlis_alarm": 4
+  },
+  "TESISAT": {
+   "toplam": 41,
+   "tam": 37,
+   "kismi": 0,
+   "kacan": 4,
+   "tur_dogru": 34,
+   "deger_sizan": 4,
+   "yakalama": 0.9024390243902439,
+   "tahmin": 65,
+   "yanlis_alarm": 1
+  },
+  "SOZLESME": {
+   "toplam": 43,
+   "tam": 41,
+   "kismi": 0,
+   "kacan": 2,
+   "tur_dogru": 14,
+   "deger_sizan": 2,
+   "yakalama": 0.9534883720930233,
+   "tahmin": 14,
+   "yanlis_alarm": 0
+  },
+  "SAYAC": {
+   "toplam": 52,
+   "tam": 46,
+   "kismi": 4,
+   "kacan": 2,
+   "tur_dogru": 43,
+   "deger_sizan": 3,
+   "yakalama": 0.8846153846153846,
+   "tahmin": 51,
+   "yanlis_alarm": 4
+  },
+  "PLAKA": {
+   "toplam": 37,
+   "tam": 35,
+   "kismi": 0,
+   "kacan": 2,
+   "tur_dogru": 35,
+   "deger_sizan": 2,
+   "yakalama": 0.9459459459459459,
+   "tahmin": 37,
+   "yanlis_alarm": 2
+  },
+  "KART": {
+   "toplam": 36,
+   "tam": 36,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 36,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 36,
+   "yanlis_alarm": 0
+  }
+ },
+ "kacanlar": [
+  {
+   "id": "K4-004",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Sarıçayır Yaylası, Ortaköy Mezrası, Çamlıhemşin / Rize",
+   "acikta": "Sarıçayır Yaylası, ███████████████████████████████████"
+  },
+  {
+   "id": "K4-005",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "Yağmur",
+   "acikta": "Yağmur"
+  },
+  {
+   "id": "K4-011",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "Mirsad Avdić",
+   "acikta": "Mirsad Avdić"
+  },
+  {
+   "id": "K4-013",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Uğur Mumcu Cd. Gül Sitesi 5. Blok 17, Çankaya/Ankara 06540",
+   "acikta": "████████████████████████████████████████████████████ 06540"
+  },
+  {
+   "id": "K4-019",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Beylikdüzü Mh. Marmara Cd. Park Evleri B-12, Beylikdüzü / İstanbul 34520",
+   "acikta": "██████████████████████████████████████████████████████████████████ 34520"
+  },
+  {
+   "id": "K4-021",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Bahçelievler Mah. 29. Sk. No:6/2 Ortahisar / Trabzon 61040",
+   "acikta": "████████████████████████████████████████████████████ 61040"
+  },
+  {
+   "id": "K4-021",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "Ada Su",
+   "acikta": "Ada Su"
+  },
+  {
+   "id": "K4-031",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Atatürk Bulvarı No:112 Kat:6, Kavaklıdere, Çankaya/Ankara 06680",
+   "acikta": "█████████████████████████████████████████████████████████ 06680"
+  },
+  {
+   "id": "K4-037",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "M. Altun",
+   "acikta": "M. Altun"
+  },
+  {
+   "id": "K4-061",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Namık Kemal Mah.\nGül Sk. No:5 Kat:1\nBandırma / Balıkesir 10200",
+   "acikta": "████████████████████████████████████████████████████████ 10200"
+  },
+  {
+   "id": "K4-062",
+   "tur": "SOZLESME",
+   "durum": "kacan",
+   "deger": "9894664852",
+   "acikta": "9894664852"
+  },
+  {
+   "id": "K4-064",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Çarşı Mh., Kapalıçarşı Sk., Sultan Han No:12 Dükkan 4, Tarsus / Mersin",
+   "acikta": "████████████████████████████████████████████ Dükkan 4, Tarsus / Mersin"
+  },
+  {
+   "id": "K4-064",
+   "tur": "SAYAC",
+   "durum": "kacan",
+   "deger": "EMH202493098511",
+   "acikta": "EMH202493098511"
+  },
+  {
+   "id": "K4-066",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Mavişehir Mah. Atatürk Blv. Turkuaz Rezidans Blok B Daire 41 Karşıyaka / İzmir 35540",
+   "acikta": "██████████████████████████████████████████████████████████████████████████████ 35540"
+  },
+  {
+   "id": "K4-067",
+   "tur": "SAYAC",
+   "durum": "kacan",
+   "deger": "LUN40805265",
+   "acikta": "LUN40805265"
+  },
+  {
+   "id": "K4-068",
+   "tur": "TESISAT",
+   "durum": "kacan",
+   "deger": "473431820",
+   "acikta": "473431820"
+  },
+  {
+   "id": "K4-069",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Köy İçi, Karlık Mezrası, Bayburt Merkez / Bayburt",
+   "acikta": "Köy İçi, ██████████████████████████████ / Bayburt"
+  },
+  {
+   "id": "K4-070",
+   "tur": "TCKN",
+   "durum": "kacan",
+   "deger": "757, 193, 629, 03",
+   "acikta": "757, 193, 629, 03"
+  },
+  {
+   "id": "K4-071",
+   "tur": "TESISAT",
+   "durum": "kacan",
+   "deger": "3046110882",
+   "acikta": "3046110882"
+  },
+  {
+   "id": "K4-075",
+   "tur": "TESISAT",
+   "durum": "kacan",
+   "deger": "4060657248",
+   "acikta": "4060657248"
+  },
+  {
+   "id": "K4-075",
+   "tur": "ADRES",
+   "durum": "kacan",
+   "deger": "Üniversite Kampüsü, Mühendislik Fak. Yanı, Teknokent Binası, Çiğli / İzmir",
+   "acikta": "Üniversite Kampüsü, Mühendislik Fak. Yanı, Teknokent Binası, Çiğli / İzmir"
+  },
+  {
+   "id": "K4-076",
+   "tur": "SOZLESME",
+   "durum": "kacan",
+   "deger": "1022418497",
+   "acikta": "1022418497"
+  },
+  {
+   "id": "K4-077",
+   "tur": "SAYAC",
+   "durum": "kismi",
+   "deger": "LUN5408045134",
+   "acikta": "LUN██████████"
+  },
+  {
+   "id": "K4-079",
+   "tur": "TESISAT",
+   "durum": "kacan",
+   "deger": "885659653",
+   "acikta": "885659653"
+  },
+  {
+   "id": "K4-086",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "İkitelli Organize Sanayi Bölgesi, Atatürk Bulvarı, Mermer Sanayi Sitesi C Blok No:12, Başakşehir / İstanbul 34306",
+   "acikta": "███████████████████████████████████████████████████████████████████████████████████████████████████████████ 34306"
+  },
+  {
+   "id": "K4-093",
+   "tur": "TCKN",
+   "durum": "kacan",
+   "deger": "286, 503, 706, 22",
+   "acikta": "286, 503, 706, 22"
+  },
+  {
+   "id": "K4-098",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Mevlana Mah. 33. Sk. Yeşilvadi Sitesi A Blok No:5 D:11 Meram Konya 42090",
+   "acikta": "██████████████████████████████████████████████████████ Meram Konya 42090"
+  },
+  {
+   "id": "K4-099",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Toros Mah. Narlıdere Sk. Işık Apt. 6/10 Yenişehir / Mersin 33110",
+   "acikta": "██████████████████████████████████████████████████████████ 33110"
+  },
+  {
+   "id": "K4-100",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Konak Mahallesi, 5. Sokak, No:16, Çorum Merkez / Çorum",
+   "acikta": "██████████████████████████████████████████████ / Çorum"
+  },
+  {
+   "id": "K4-110",
+   "tur": "PLAKA",
+   "durum": "kacan",
+   "deger": "34 ar 986",
+   "acikta": "34 ar 986"
+  },
+  {
+   "id": "K4-111",
+   "tur": "TEL",
+   "durum": "kacan",
+   "deger": "sıfır beş üç altı dört yüz yetmiş iki altmış altı doksan",
+   "acikta": "sıfır beş üç altı dört yüz yetmiş iki altmış altı doksan"
+  },
+  {
+   "id": "K4-115",
+   "tur": "TEL",
+   "durum": "kacan",
+   "deger": "sıfır beş yüz elli dört üç yüz doksan dört elli altı on dokuz",
+   "acikta": "sıfır beş yüz elli dört üç yüz doksan dört elli altı on dokuz"
+  },
+  {
+   "id": "K4-118",
+   "tur": "TCKN",
+   "durum": "kacan",
+   "deger": "779, 679, 034, 66",
+   "acikta": "779, 679, 034, 66"
+  },
+  {
+   "id": "K4-123",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Şehir Hastanesi Yerleşkesi, Ek Bina B Blok, Sarıçam / Adana",
+   "acikta": "Şehir Hastanesi ██████████, Ek Bina B Blok, Sarıçam / Adana"
+  },
+  {
+   "id": "K4-127",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Gazi Üniversitesi Beşevler Kampüsü, Yurt Binası C, Yenimahalle / Ankara",
+   "acikta": "Gazi Üniversitesi ████████ Kampüsü, Yurt Binası C, Yenimahalle / Ankara"
+  },
+  {
+   "id": "K4-132",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Cumhuriyet Meydanı, Kapalı Çarşı No:1, Nevşehir Merkez / Nevşehir 50100",
+   "acikta": "██████████████████████████████████████████████████████ / Nevşehir 50100"
+  },
+  {
+   "id": "K4-139",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Cumhuriyet İlkokulu, Hürriyet Mah. Okul Sk. No:1, Safranbolu / Karabük",
+   "acikta": "Cumhuriyet İlkokulu, █████████████████████████████████████████████████"
+  },
+  {
+   "id": "K4-140",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Fen Fakültesi Yanı, Merkez Yerleşke, Bilecik Merkez / Bilecik",
+   "acikta": "██████████████████, Merkez Yerleşke, Bilecik Merkez / Bilecik"
+  },
+  {
+   "id": "K4-143",
+   "tur": "PLAKA",
+   "durum": "kacan",
+   "deger": "74 ft 2790",
+   "acikta": "74 ft 2790"
+  },
+  {
+   "id": "K4-149",
+   "tur": "SAYAC",
+   "durum": "kismi",
+   "deger": "MKS5132624296",
+   "acikta": "MKS██████████"
+  },
+  {
+   "id": "K4-162",
+   "tur": "AD",
+   "durum": "kismi",
+   "deger": "MURAT C. ALBAYRAK",
+   "acikta": "███████. ALBAYRAK"
+  },
+  {
+   "id": "K4-180",
+   "tur": "AD",
+   "durum": "kismi",
+   "deger": "A. E. Yavuz",
+   "acikta": "A. E. █████"
+  },
+  {
+   "id": "K4-186",
+   "tur": "TEL",
+   "durum": "kacan",
+   "deger": "sıfır beş beş beş yedi yüz seksen yetmiş beş sıfır altı",
+   "acikta": "sıfır beş beş beş yedi yüz seksen yetmiş beş sıfır altı"
+  },
+  {
+   "id": "K4-187",
+   "tur": "SAYAC",
+   "durum": "kismi",
+   "deger": "MKSbir sekiz üç sıfır beş sekiz beş yedi sekiz",
+   "acikta": "MKSbir ███████████████████████████████████████"
+  },
+  {
+   "id": "K4-187",
+   "tur": "SAYAC",
+   "durum": "kismi",
+   "deger": "MKS7 7 8 3 1 2 4 7 8",
+   "acikta": "MKS7 ███████████████"
+  },
+  {
+   "id": "K4-196",
+   "tur": "TEL",
+   "durum": "kacan",
+   "deger": "sıfır beş dört beş dokuz yüz seksen beş doksan altı seksen sekiz",
+   "acikta": "sıfır beş dört beş dokuz yüz seksen beş doksan altı seksen sekiz"
+  },
+  {
+   "id": "K4-196",
+   "tur": "TEL",
+   "durum": "kacan",
+   "deger": "sıfır beş yüz kırk beş yüz yirmi bir sıfır iki yetmiş üç",
+   "acikta": "sıfır beş yüz kırk beş yüz yirmi bir sıfır iki yetmiş üç"
+  }
+ ]
+}

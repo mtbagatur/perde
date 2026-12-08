@@ -1,0 +1,15 @@
+varlik 767 tam 737 sizinti %3.9 karakter %2.8 yanlis_alarm 36/796 %4.5
+tur n tam kismi kacan yakalama%  B(degerin_tamami_ciktida)
+AD 242 232 6 4 95.9 4
+TCKN 36 36 0 0 100.0 0
+VKN 37 37 0 0 100.0 0
+IBAN 36 34 2 0 94.4 0
+TEL 78 76 2 0 97.4 0
+EPOSTA 36 36 0 0 100.0 0
+ADRES 74 64 9 1 86.5 1
+TESISAT 57 57 0 0 100.0 0
+SOZLESME 53 49 2 2 92.5 2
+SAYAC 42 42 0 0 100.0 0
+PLAKA 36 34 0 2 94.4 2
+KART 40 40 0 0 100.0 0
+B toplam (deger aynen ciktida): 9

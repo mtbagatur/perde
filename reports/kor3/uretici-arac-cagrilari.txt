@@ -1,0 +1,27 @@
+Bash: mkdir -p <üretim dizini> && cd <üretim dizini>
+Write: <üretim dizini>/gen.py
+Write: <üretim dizini>/texts.py
+Write: <üretim dizini>/check.py
+Bash: cd <üretim dizini> && python3 gen.py && python3 check.py
+Write: <üretim dizini>/check.py
+Bash: cd <üretim dizini> && python3 gen.py && python3 check.py
+Durdur: {"task_id": "btk8b0mxu"}
+Bash: cd <üretim dizini> && timeout 20 python3 -X faulthandler -c "
+Durdur: {"task_id": "btk8b0mxu"}
+Bash: cd <üretim dizini> && timeout 20 python3 -X faulthandler -c "
+Bash: cd <üretim dizini> && python3 - <<'E'
+Bash: cd <üretim dizini> && python3 - <<'E'
+Bash: cd <üretim dizini> && python3 - <<'E'
+Write: <üretim dizini>/texts2.py
+Bash: cd <üretim dizini> && timeout 60 python3 gen.py && python3 check.py
+Write: <üretim dizini>/texts2.py
+Bash: cd <üretim dizini> && timeout 60 python3 gen.py && python3 check.py
+Bash: cd <üretim dizini> && cat >> texts2.py <<'E'
+Bash: cd <üretim dizini> && python3 - <<'E'
+Bash: cd <üretim dizini> && python3 - <<'E'
+Bash: cd <üretim dizini> && python3 - <<'E'
+Bash: cd <üretim dizini> && cat >> texts2.py <<'E'
+Bash: cd <üretim dizini> && python3 - <<'E'
+Bash: cd <üretim dizini> && cat >> texts2.py <<'E'
+Bash: cd <üretim dizini> && rm -rf gen.py texts.py texts2.py check.py __pycac
+Teslim: {"message": "Dosya: <üretim dizini>/kor-t

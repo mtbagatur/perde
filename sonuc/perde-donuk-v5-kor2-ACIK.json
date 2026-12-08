@@ -1,0 +1,435 @@
+{
+ "metin_sayisi": 150,
+ "varlik_sayisi": 983,
+ "tam_yakalama": 942,
+ "sizinti_orani": 0.04170905391658189,
+ "deger_sizintisi": 0.013224821973550356,
+ "karakter_sizintisi": 0.022485356175599925,
+ "fazla_maske_orani": 0.008874955845990816,
+ "tahmin_sayisi": 989,
+ "yanlis_alarm": 17,
+ "yanlis_alarm_orani": 0.017189079878665317,
+ "turler": {
+  "AD": {
+   "toplam": 155,
+   "tam": 148,
+   "kismi": 4,
+   "kacan": 3,
+   "tur_dogru": 147,
+   "deger_sizan": 4,
+   "yakalama": 0.9548387096774194,
+   "tahmin": 157,
+   "yanlis_alarm": 5
+  },
+  "TCKN": {
+   "toplam": 117,
+   "tam": 115,
+   "kismi": 0,
+   "kacan": 2,
+   "tur_dogru": 69,
+   "deger_sizan": 2,
+   "yakalama": 0.9829059829059829,
+   "tahmin": 69,
+   "yanlis_alarm": 0
+  },
+  "VKN": {
+   "toplam": 114,
+   "tam": 113,
+   "kismi": 0,
+   "kacan": 1,
+   "tur_dogru": 103,
+   "deger_sizan": 1,
+   "yakalama": 0.9912280701754386,
+   "tahmin": 111,
+   "yanlis_alarm": 1
+  },
+  "IBAN": {
+   "toplam": 90,
+   "tam": 90,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 90,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 90,
+   "yanlis_alarm": 0
+  },
+  "TEL": {
+   "toplam": 87,
+   "tam": 87,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 87,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 99,
+   "yanlis_alarm": 2
+  },
+  "EPOSTA": {
+   "toplam": 42,
+   "tam": 42,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 42,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 42,
+   "yanlis_alarm": 0
+  },
+  "ADRES": {
+   "toplam": 96,
+   "tam": 95,
+   "kismi": 1,
+   "kacan": 0,
+   "tur_dogru": 95,
+   "deger_sizan": 1,
+   "yakalama": 0.9895833333333334,
+   "tahmin": 96,
+   "yanlis_alarm": 0
+  },
+  "TESISAT": {
+   "toplam": 68,
+   "tam": 56,
+   "kismi": 12,
+   "kacan": 0,
+   "tur_dogru": 47,
+   "deger_sizan": 0,
+   "yakalama": 0.8235294117647058,
+   "tahmin": 135,
+   "yanlis_alarm": 7
+  },
+  "SOZLESME": {
+   "toplam": 39,
+   "tam": 31,
+   "kismi": 8,
+   "kacan": 0,
+   "tur_dogru": 9,
+   "deger_sizan": 0,
+   "yakalama": 0.7948717948717948,
+   "tahmin": 16,
+   "yanlis_alarm": 0
+  },
+  "SAYAC": {
+   "toplam": 52,
+   "tam": 47,
+   "kismi": 5,
+   "kacan": 0,
+   "tur_dogru": 47,
+   "deger_sizan": 0,
+   "yakalama": 0.9038461538461539,
+   "tahmin": 54,
+   "yanlis_alarm": 0
+  },
+  "PLAKA": {
+   "toplam": 38,
+   "tam": 33,
+   "kismi": 0,
+   "kacan": 5,
+   "tur_dogru": 33,
+   "deger_sizan": 5,
+   "yakalama": 0.868421052631579,
+   "tahmin": 35,
+   "yanlis_alarm": 2
+  },
+  "KART": {
+   "toplam": 85,
+   "tam": 85,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 85,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 85,
+   "yanlis_alarm": 0
+  }
+ },
+ "kacanlar": [
+  {
+   "id": "K2-002",
+   "tur": "PLAKA",
+   "durum": "kacan",
+   "deger": "01XYZ45",
+   "acikta": "01XYZ45"
+  },
+  {
+   "id": "K2-003",
+   "tur": "PLAKA",
+   "durum": "kacan",
+   "deger": "27 DİL 21",
+   "acikta": "27 DİL 21"
+  },
+  {
+   "id": "K2-019",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "Öztürk",
+   "acikta": "Öztürk"
+  },
+  {
+   "id": "K2-020",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "Kaya",
+   "acikta": "Kaya"
+  },
+  {
+   "id": "K2-021",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "Yılmaz",
+   "acikta": "Yılmaz"
+  },
+  {
+   "id": "K2-030",
+   "tur": "SAYAC",
+   "durum": "kismi",
+   "deger": "LUN 65255249",
+   "acikta": "LUN ████████"
+  },
+  {
+   "id": "K2-061",
+   "tur": "SOZLESME",
+   "durum": "kismi",
+   "deger": "sözleşme hesap no 801200000000",
+   "acikta": "sözleşme hesap no ████████████"
+  },
+  {
+   "id": "K2-062",
+   "tur": "TESISAT",
+   "durum": "kismi",
+   "deger": "tesisat no 7812045631",
+   "acikta": "tesisat no ██████████"
+  },
+  {
+   "id": "K2-063",
+   "tur": "SOZLESME",
+   "durum": "kismi",
+   "deger": "sözleşme hesap no 120045678901",
+   "acikta": "sözleşme hesap no ████████████"
+  },
+  {
+   "id": "K2-065",
+   "tur": "SOZLESME",
+   "durum": "kismi",
+   "deger": "sözleşme hesap no 801200000004",
+   "acikta": "sözleşme hesap no ████████████"
+  },
+  {
+   "id": "K2-066",
+   "tur": "TESISAT",
+   "durum": "kismi",
+   "deger": "tesisat no: 9345612078",
+   "acikta": "tesisat no: ██████████"
+  },
+  {
+   "id": "K2-068",
+   "tur": "SOZLESME",
+   "durum": "kismi",
+   "deger": "abone no 4587123690",
+   "acikta": "abone no ██████████"
+  },
+  {
+   "id": "K2-069",
+   "tur": "TESISAT",
+   "durum": "kismi",
+   "deger": "tesisat 3500987612",
+   "acikta": "tesisat ██████████"
+  },
+  {
+   "id": "K2-070",
+   "tur": "SOZLESME",
+   "durum": "kismi",
+   "deger": "sözleşme hesap no 801200000009",
+   "acikta": "sözleşme hesap no ████████████"
+  },
+  {
+   "id": "K2-071",
+   "tur": "SAYAC",
+   "durum": "kismi",
+   "deger": "sayac seri no MTR-44091278",
+   "acikta": "sayac seri no ████████████"
+  },
+  {
+   "id": "K2-073",
+   "tur": "SOZLESME",
+   "durum": "kismi",
+   "deger": "sözleşme hesap no 600019283745",
+   "acikta": "sözleşme hesap no ████████████"
+  },
+  {
+   "id": "K2-074",
+   "tur": "TESISAT",
+   "durum": "kismi",
+   "deger": "tesisat 9023418765",
+   "acikta": "tesisat ██████████"
+  },
+  {
+   "id": "K2-075",
+   "tur": "SAYAC",
+   "durum": "kismi",
+   "deger": "sayaç seri no AB-76431029",
+   "acikta": "sayaç seri no ███████████"
+  },
+  {
+   "id": "K2-076",
+   "tur": "TESISAT",
+   "durum": "kismi",
+   "deger": "tesisat no 5100239841",
+   "acikta": "tesisat no ██████████"
+  },
+  {
+   "id": "K2-077",
+   "tur": "SOZLESME",
+   "durum": "kismi",
+   "deger": "abone numarası 7319024568",
+   "acikta": "abone numarası ██████████"
+  },
+  {
+   "id": "K2-078",
+   "tur": "TESISAT",
+   "durum": "kismi",
+   "deger": "tesisat 3310045892",
+   "acikta": "tesisat ██████████"
+  },
+  {
+   "id": "K2-079",
+   "tur": "SAYAC",
+   "durum": "kismi",
+   "deger": "seri no DKL-88310427",
+   "acikta": "seri no ████████████"
+  },
+  {
+   "id": "K2-080",
+   "tur": "TESISAT",
+   "durum": "kismi",
+   "deger": "tesisat 1800234509",
+   "acikta": "tesisat ██████████"
+  },
+  {
+   "id": "K2-081",
+   "tur": "TESISAT",
+   "durum": "kismi",
+   "deger": "abone no 8901234567",
+   "acikta": "abone no ██████████"
+  },
+  {
+   "id": "K2-082",
+   "tur": "TESISAT",
+   "durum": "kismi",
+   "deger": "tesisat no 2009876543",
+   "acikta": "tesisat no ██████████"
+  },
+  {
+   "id": "K2-083",
+   "tur": "SAYAC",
+   "durum": "kismi",
+   "deger": "seri LUN-21004567",
+   "acikta": "seri ████████████"
+  },
+  {
+   "id": "K2-084",
+   "tur": "TESISAT",
+   "durum": "kismi",
+   "deger": "tesisat no 7712039845",
+   "acikta": "tesisat no ██████████"
+  },
+  {
+   "id": "K2-085",
+   "tur": "SOZLESME",
+   "durum": "kismi",
+   "deger": "sözleşme hesap no 100200300400",
+   "acikta": "sözleşme hesap no ████████████"
+  },
+  {
+   "id": "K2-087",
+   "tur": "TESISAT",
+   "durum": "kismi",
+   "deger": "tesisat no 3467109285",
+   "acikta": "tesisat no ██████████"
+  },
+  {
+   "id": "K2-090",
+   "tur": "TESISAT",
+   "durum": "kismi",
+   "deger": "tesisat no 5246801379",
+   "acikta": "tesisat no ██████████"
+  },
+  {
+   "id": "K2-092",
+   "tur": "PLAKA",
+   "durum": "kacan",
+   "deger": "21 DK 045",
+   "acikta": "21 DK 045"
+  },
+  {
+   "id": "K2-096",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Sur içi, Ziya Gökalp Blv. No: 6, Şanlıurfa",
+   "acikta": "Sur içi, █████████████████████████████████"
+  },
+  {
+   "id": "K2-103",
+   "tur": "AD",
+   "durum": "kismi",
+   "deger": "Öztürk’ün",
+   "acikta": "██████’ün"
+  },
+  {
+   "id": "K2-111",
+   "tur": "AD",
+   "durum": "kismi",
+   "deger": "Kaya’dan",
+   "acikta": "████’dan"
+  },
+  {
+   "id": "K2-116",
+   "tur": "AD",
+   "durum": "kismi",
+   "deger": "Öztürk’ün",
+   "acikta": "██████’ün"
+  },
+  {
+   "id": "K2-124",
+   "tur": "TCKN",
+   "durum": "kacan",
+   "deger": "10000000535",
+   "acikta": "10000000535"
+  },
+  {
+   "id": "K2-132",
+   "tur": "PLAKA",
+   "durum": "kacan",
+   "deger": "21 DK 045",
+   "acikta": "21 DK 045"
+  },
+  {
+   "id": "K2-134",
+   "tur": "PLAKA",
+   "durum": "kacan",
+   "deger": "61 TR 621",
+   "acikta": "61 TR 621"
+  },
+  {
+   "id": "K2-137",
+   "tur": "AD",
+   "durum": "kismi",
+   "deger": "Kürtçe konuşan Zana Baran",
+   "acikta": "Kürtçe konuşan ██████████"
+  },
+  {
+   "id": "K2-137",
+   "tur": "VKN",
+   "durum": "kacan",
+   "deger": "1000000201",
+   "acikta": "1000000201"
+  },
+  {
+   "id": "K2-149",
+   "tur": "TCKN",
+   "durum": "kacan",
+   "deger": "10000003434",
+   "acikta": "10000003434"
+  }
+ ]
+}

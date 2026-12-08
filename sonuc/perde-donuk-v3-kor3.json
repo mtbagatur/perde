@@ -1,0 +1,596 @@
+{
+ "metin_sayisi": 180,
+ "varlik_sayisi": 661,
+ "tam_yakalama": 597,
+ "sizinti_orani": 0.09682299546142209,
+ "deger_sizintisi": 0.09228441754916793,
+ "karakter_sizintisi": 0.09717687728058383,
+ "fazla_maske_orani": 0.010238183650734709,
+ "tahmin_sayisi": 637,
+ "yanlis_alarm": 8,
+ "yanlis_alarm_orani": 0.012558869701726845,
+ "turler": {
+  "AD": {
+   "toplam": 163,
+   "tam": 151,
+   "kismi": 5,
+   "kacan": 7,
+   "tur_dogru": 151,
+   "deger_sizan": 12,
+   "yakalama": 0.9263803680981595,
+   "tahmin": 164,
+   "yanlis_alarm": 4
+  },
+  "TCKN": {
+   "toplam": 43,
+   "tam": 38,
+   "kismi": 0,
+   "kacan": 5,
+   "tur_dogru": 34,
+   "deger_sizan": 5,
+   "yakalama": 0.8837209302325582,
+   "tahmin": 34,
+   "yanlis_alarm": 0
+  },
+  "VKN": {
+   "toplam": 38,
+   "tam": 38,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 37,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 38,
+   "yanlis_alarm": 0
+  },
+  "IBAN": {
+   "toplam": 37,
+   "tam": 37,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 37,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 37,
+   "yanlis_alarm": 0
+  },
+  "TEL": {
+   "toplam": 53,
+   "tam": 42,
+   "kismi": 0,
+   "kacan": 11,
+   "tur_dogru": 42,
+   "deger_sizan": 10,
+   "yakalama": 0.7924528301886793,
+   "tahmin": 47,
+   "yanlis_alarm": 0
+  },
+  "EPOSTA": {
+   "toplam": 40,
+   "tam": 40,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 40,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 40,
+   "yanlis_alarm": 0
+  },
+  "ADRES": {
+   "toplam": 67,
+   "tam": 41,
+   "kismi": 22,
+   "kacan": 4,
+   "tur_dogru": 41,
+   "deger_sizan": 26,
+   "yakalama": 0.6119402985074627,
+   "tahmin": 66,
+   "yanlis_alarm": 3
+  },
+  "TESISAT": {
+   "toplam": 53,
+   "tam": 51,
+   "kismi": 1,
+   "kacan": 1,
+   "tur_dogru": 45,
+   "deger_sizan": 2,
+   "yakalama": 0.9622641509433962,
+   "tahmin": 73,
+   "yanlis_alarm": 0
+  },
+  "SOZLESME": {
+   "toplam": 46,
+   "tam": 44,
+   "kismi": 0,
+   "kacan": 2,
+   "tur_dogru": 21,
+   "deger_sizan": 1,
+   "yakalama": 0.9565217391304348,
+   "tahmin": 21,
+   "yanlis_alarm": 0
+  },
+  "SAYAC": {
+   "toplam": 48,
+   "tam": 44,
+   "kismi": 1,
+   "kacan": 3,
+   "tur_dogru": 43,
+   "deger_sizan": 3,
+   "yakalama": 0.9166666666666666,
+   "tahmin": 46,
+   "yanlis_alarm": 1
+  },
+  "PLAKA": {
+   "toplam": 38,
+   "tam": 38,
+   "kismi": 0,
+   "kacan": 0,
+   "tur_dogru": 38,
+   "deger_sizan": 0,
+   "yakalama": 1.0,
+   "tahmin": 38,
+   "yanlis_alarm": 0
+  },
+  "KART": {
+   "toplam": 35,
+   "tam": 33,
+   "kismi": 0,
+   "kacan": 2,
+   "tur_dogru": 33,
+   "deger_sizan": 2,
+   "yakalama": 0.9428571428571428,
+   "tahmin": 33,
+   "yanlis_alarm": 0
+  }
+ },
+ "kacanlar": [
+  {
+   "id": "K3-008",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Organize Sanayi Bölgesi 3. Cd. No:22 Düzce Merkez",
+   "acikta": "Organize Sanayi ██████████████████████████ Merkez"
+  },
+  {
+   "id": "K3-009",
+   "tur": "TCKN",
+   "durum": "kacan",
+   "deger": "232.791.687.12",
+   "acikta": "232.791.687.12"
+  },
+  {
+   "id": "K3-013",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Tahtakale Cd. Hacı Bekir Han Kat:2 No:27 Eminönü/İstanbul",
+   "acikta": "█████████████ ██████████████ Kat:2 No:27 Eminönü/İstanbul"
+  },
+  {
+   "id": "K3-019",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Kaymaklı Köyü Dere Mevkii Gürpınar/Van",
+   "acikta": "█████████████ Dere Mevkii Gürpınar/Van"
+  },
+  {
+   "id": "K3-027",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Çamlıca Köyü Hacıahmet Mezrası Of/Trabzon",
+   "acikta": "████████████ Hacıahmet Mezrası Of/Trabzon"
+  },
+  {
+   "id": "K3-029",
+   "tur": "ADRES",
+   "durum": "kacan",
+   "deger": "Sanayi Sit. B Blok No:9 Kırıkkale Merkez",
+   "acikta": "Sanayi Sit. B Blok No:9 Kırıkkale Merkez"
+  },
+  {
+   "id": "K3-032",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Uzun Çarşı Kuyumcular Sk. No:41 Edirne Merkez",
+   "acikta": "██████████████████████████████████████ Merkez"
+  },
+  {
+   "id": "K3-034",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Kırkpınar Köyü Merkez Cami Karşısı Ilgaz/Çankırı",
+   "acikta": "██████████████ Merkez Cami Karşısı Ilgaz/Çankırı"
+  },
+  {
+   "id": "K3-034",
+   "tur": "TEL",
+   "durum": "kacan",
+   "deger": "412 489 54 58",
+   "acikta": "412 489 54 58"
+  },
+  {
+   "id": "K3-036",
+   "tur": "TEL",
+   "durum": "kacan",
+   "deger": "0559.707.78.03",
+   "acikta": "0559.707.78.03"
+  },
+  {
+   "id": "K3-039",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Gebze OSB 2. Kısım 800. Sk. Parsel 14 Gebze/Kocaeli",
+   "acikta": "███████████████████████████ Parsel 14 Gebze/Kocaeli"
+  },
+  {
+   "id": "K3-041",
+   "tur": "TCKN",
+   "durum": "kacan",
+   "deger": "43 164 859 54 6",
+   "acikta": "43 164 859 54 6"
+  },
+  {
+   "id": "K3-041",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "nesibe yıldırım",
+   "acikta": "nesibe yıldırım"
+  },
+  {
+   "id": "K3-041",
+   "tur": "TEL",
+   "durum": "kacan",
+   "deger": "0553 6588 405",
+   "acikta": "0553 6588 405"
+  },
+  {
+   "id": "K3-042",
+   "tur": "TEL",
+   "durum": "kacan",
+   "deger": "sıfır beş dört iki üç yedi beş beş yedi iki iki",
+   "acikta": "sıfır beş dört iki üç yedi beş beş yedi iki iki"
+  },
+  {
+   "id": "K3-044",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "gülbahar mahallesi söğüt sokak numara 12 tokat merkez",
+   "acikta": "██████████████████████████████████████████████ merkez"
+  },
+  {
+   "id": "K3-045",
+   "tur": "KART",
+   "durum": "kacan",
+   "deger": "40 716 588 88 12 45 19",
+   "acikta": "40 716 588 88 12 45 19"
+  },
+  {
+   "id": "K3-047",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "organize sanayi bölgesi ikinci cadde numara 11 uşak merkez",
+   "acikta": "organize sanayi ███████████████████████████████████ merkez"
+  },
+  {
+   "id": "K3-051",
+   "tur": "TEL",
+   "durum": "kacan",
+   "deger": "0362 9780 862",
+   "acikta": "0362 9780 862"
+  },
+  {
+   "id": "K3-051",
+   "tur": "TESISAT",
+   "durum": "kismi",
+   "deger": "5863 5608 1",
+   "acikta": "█████████ 1"
+  },
+  {
+   "id": "K3-052",
+   "tur": "SOZLESME",
+   "durum": "kacan",
+   "deger": "beş dokuz beş dokuz altı bir iki üç dört",
+   "acikta": "beş dokuz beş dokuz altı bir iki üç dört"
+  },
+  {
+   "id": "K3-052",
+   "tur": "KART",
+   "durum": "kacan",
+   "deger": "550 111 314 494 5940",
+   "acikta": "550 111 314 494 5940"
+  },
+  {
+   "id": "K3-055",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "çiçekli sokak 9 kuşadası aydın merkez",
+   "acikta": "██████████████████████████████ merkez"
+  },
+  {
+   "id": "K3-057",
+   "tur": "TEL",
+   "durum": "kacan",
+   "deger": "0559 8157 494",
+   "acikta": "0559 8157 494"
+  },
+  {
+   "id": "K3-057",
+   "tur": "TEL",
+   "durum": "kacan",
+   "deger": "0412 3298 804",
+   "acikta": "0412 3298 804"
+  },
+  {
+   "id": "K3-063",
+   "tur": "AD",
+   "durum": "kismi",
+   "deger": "Vedat Ak",
+   "acikta": "█████ Ak"
+  },
+  {
+   "id": "K3-065",
+   "tur": "TCKN",
+   "durum": "kacan",
+   "deger": "300.470.599.35",
+   "acikta": "300.470.599.35"
+  },
+  {
+   "id": "K3-066",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Çarşı Mah. Kuyumcular Han Kat:1 No:12 Merzifon/Amasya",
+   "acikta": "██████████ Kuyumcular Han Kat:1 No:12 Merzifon/Amasya"
+  },
+  {
+   "id": "K3-073",
+   "tur": "TEL",
+   "durum": "kacan",
+   "deger": "0544.629.03.30",
+   "acikta": "0544.629.03.30"
+  },
+  {
+   "id": "K3-085",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "Tahsin Önder",
+   "acikta": "Tahsin Önder"
+  },
+  {
+   "id": "K3-093",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Yenişehir Mh. 14. Cd. No 23 D 4 Diyarbakır Kayapınar",
+   "acikta": "██████████████████████████████████████████ Kayapınar"
+  },
+  {
+   "id": "K3-101",
+   "tur": "TESISAT",
+   "durum": "kacan",
+   "deger": "34253928",
+   "acikta": "34253928"
+  },
+  {
+   "id": "K3-109",
+   "tur": "TEL",
+   "durum": "kacan",
+   "deger": "0544.708.05.92",
+   "acikta": "0544.708.05.92"
+  },
+  {
+   "id": "K3-112",
+   "tur": "SAYAC",
+   "durum": "kismi",
+   "deger": "KRL-5168301573",
+   "acikta": "KRL-██████████"
+  },
+  {
+   "id": "K3-112",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Fevzi Çakmak Cd. 45/3 Meram/Konya",
+   "acikta": "█████████████████████ Meram/Konya"
+  },
+  {
+   "id": "K3-120",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "Ender Bakır",
+   "acikta": "Ender Bakır"
+  },
+  {
+   "id": "K3-122",
+   "tur": "AD",
+   "durum": "kismi",
+   "deger": "KURT, Şehriban",
+   "acikta": "████, Şehriban"
+  },
+  {
+   "id": "K3-124",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Merkez Mah. İplik Sk. Dokuma Han No:4 Kat:2 Denizli/Pamukkale",
+   "acikta": "█████████████████████ Dokuma Han No:4 Kat:2 Denizli/Pamukkale"
+  },
+  {
+   "id": "K3-132",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "Veysel Karani Ak",
+   "acikta": "Veysel Karani Ak"
+  },
+  {
+   "id": "K3-132",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Cumhuriyet Cd. İş Merkezi K:4 No:9 Sivas Merkez",
+   "acikta": "██████████████ İş Merkezi K:4 No:9 Sivas Merkez"
+  },
+  {
+   "id": "K3-135",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Hacı Bayram Mah. Ulus Hanı Kat:3 No:31 Altındağ/Ankara",
+   "acikta": "████████████████ Ulus Hanı Kat:3 No:31 Altındağ/Ankara"
+  },
+  {
+   "id": "K3-140",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "Aytekin Öncel",
+   "acikta": "Aytekin Öncel"
+  },
+  {
+   "id": "K3-142",
+   "tur": "SAYAC",
+   "durum": "kacan",
+   "deger": "BYL-47861723",
+   "acikta": "BYL-47861723"
+  },
+  {
+   "id": "K3-142",
+   "tur": "ADRES",
+   "durum": "kacan",
+   "deger": "Barbaros Bulv. 52/9 Beşiktaş/İstanbul",
+   "acikta": "Barbaros Bulv. 52/9 Beşiktaş/İstanbul"
+  },
+  {
+   "id": "K3-143",
+   "tur": "AD",
+   "durum": "kismi",
+   "deger": "Nezaket Aşık",
+   "acikta": "Nezaket ████"
+  },
+  {
+   "id": "K3-145",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Kayabaşı Köyü Hasan Efendi Mezrası Çayeli/Rize",
+   "acikta": "█████████████ ███████████████████████████/Rize"
+  },
+  {
+   "id": "K3-146",
+   "tur": "SAYAC",
+   "durum": "kacan",
+   "deger": "ZPR740998211",
+   "acikta": "ZPR740998211"
+  },
+  {
+   "id": "K3-147",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "Gaffar Ön",
+   "acikta": "Gaffar Ön"
+  },
+  {
+   "id": "K3-149",
+   "tur": "ADRES",
+   "durum": "kacan",
+   "deger": "Esentepe Mah. Lale Sk. Park Evleri B Blok Pendik/İstanbul",
+   "acikta": "Esentepe Mah. Lale Sk. Park Evleri B Blok Pendik/İstanbul"
+  },
+  {
+   "id": "K3-152",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Beyazıt Mah. 3. Sk. 14 Sivas Merkez",
+   "acikta": "████████████████████████████ Merkez"
+  },
+  {
+   "id": "K3-153",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Lüleburgaz Cd. Yavuz Han No:6/12 Çerkezköy/Tekirdağ",
+   "acikta": "██████████████ █████████ No:6/12 Çerkezköy/Tekirdağ"
+  },
+  {
+   "id": "K3-155",
+   "tur": "AD",
+   "durum": "kacan",
+   "deger": "Salim Dere",
+   "acikta": "Salim Dere"
+  },
+  {
+   "id": "K3-156",
+   "tur": "TEL",
+   "durum": "kacan",
+   "deger": "0537.517.20.23",
+   "acikta": "0537.517.20.23"
+  },
+  {
+   "id": "K3-156",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Karaman Mah. Çiçek Sk. No:8 Isparta Merkez",
+   "acikta": "███████████████████████████████████ Merkez"
+  },
+  {
+   "id": "K3-157",
+   "tur": "ADRES",
+   "durum": "kacan",
+   "deger": "Yeşilköy Mezrası Ovacık/Tunceli",
+   "acikta": "Yeşilköy Mezrası Ovacık/Tunceli"
+  },
+  {
+   "id": "K3-158",
+   "tur": "AD",
+   "durum": "kismi",
+   "deger": "Remziye Ak",
+   "acikta": "███████ Ak"
+  },
+  {
+   "id": "K3-168",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Maslak Mah. Büyükdere Cd. Plaza 5 Kat 14 Sarıyer/İstanbul",
+   "acikta": "█████████████████████████ Plaza 5 Kat 14 Sarıyer/İstanbul"
+  },
+  {
+   "id": "K3-168",
+   "tur": "AD",
+   "durum": "kismi",
+   "deger": "Çağla Sezgin",
+   "acikta": "Çağla ██████"
+  },
+  {
+   "id": "K3-170",
+   "tur": "ADRES",
+   "durum": "kismi",
+   "deger": "Dumlupınar Sk. 16 Kat 3 Nevşehir Merkez",
+   "acikta": "████████████████████████████████ Merkez"
+  },
+  {
+   "id": "K3-175",
+   "tur": "SAYAC",
+   "durum": "kacan",
+   "deger": "LDG-361018989",
+   "acikta": "LDG-361018989"
+  },
+  {
+   "id": "K3-175",
+   "tur": "TCKN",
+   "durum": "kacan",
+   "deger": "295.082.102.89",
+   "acikta": "295.082.102.89"
+  },
+  {
+   "id": "K3-177",
+   "tur": "SOZLESME",
+   "durum": "kacan",
+   "deger": "8077180542",
+   "acikta": "8077180542"
+  },
+  {
+   "id": "K3-177",
+   "tur": "TEL",
+   "durum": "kacan",
+   "deger": "0535.879.84.95",
+   "acikta": "0535.879.84.95"
+  },
+  {
+   "id": "K3-179",
+   "tur": "TCKN",
+   "durum": "kacan",
+   "deger": "656.892.533.68",
+   "acikta": "656.892.533.68"
+  }
+ ]
+}
